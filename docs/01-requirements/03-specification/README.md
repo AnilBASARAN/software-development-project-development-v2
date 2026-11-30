@@ -38,14 +38,14 @@ flowchart LR
 | *Moderator* | Registered user with moderation rights | Can |
 
 ### 2.3 Constraints and assumptions
-Constraints C-1…C-3 and assumptions A-1, A-2 from the vision document apply; implementation constraints are listed as NFR-18…NFR-20.
+Constraints C-1…C-3 and assumptions A-1, A-2 from the vision document apply; implementation constraints are listed as NFR-19…NFR-21.
 
 ## 3. Specific requirements
 
 | Document | Content |
 | --- | --- |
 | [functional-requirements.md](functional-requirements.md) | FR-01…FR-30, grouped by feature area |
-| [non-functional-requirements.md](non-functional-requirements.md) | NFR-01…NFR-21, classified with FURPS+ |
+| [non-functional-requirements.md](non-functional-requirements.md) | NFR-01…NFR-21, classified with FURPS+ and with fit criteria |
 | [glossary.md](glossary.md) | Domain terms |
 
 ### Conventions used in every requirement
