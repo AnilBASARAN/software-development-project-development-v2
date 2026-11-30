@@ -41,7 +41,7 @@ These flows are the direct input for the activity and sequence diagrams in M2.
 | UC-03a | Centre map on my position | Visitor | FR-06 | US-06 | R2 | Extension of UC-03 |
 | UC-04 | Register | Visitor | FR-07 | US-07 | R1 | Brief |
 | UC-05 | Log in / log out | Registered User | FR-08 | US-08 | R1 | Casual |
-| UC-06 | Add craft | Registered User | FR-09–FR-15, FR-21, FR-25 | US-09–US-14, US-22 | R1 | **Fully dressed** |
+| UC-06 | Add craft | Registered User | FR-09, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-21, FR-25 | US-09, US-10, US-11, US-12, US-13, US-14, US-22 | R1 | **Fully dressed** |
 | UC-07 | Select approximate location | (included) | FR-11, FR-12 | US-11 | R1 | Included use case |
 | UC-08 | Upload photo | (included) | FR-10, FR-16 | US-10, US-15 | R1 | Included use case |
 | UC-09 | Edit craft | Registered User (owner) | FR-17, FR-18, FR-25 | US-16 | R1 | Casual |
