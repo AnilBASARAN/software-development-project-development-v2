@@ -44,7 +44,7 @@ Constraints C-1…C-3 and assumptions A-1, A-2 from the vision document apply; i
 
 | Document | Content |
 | --- | --- |
-| [functional-requirements.md](functional-requirements.md) | FR-01…FR-30, grouped by feature area |
+| [functional-requirements.md](functional-requirements.md) | FR-01…FR-31, grouped by feature area |
 | [non-functional-requirements.md](non-functional-requirements.md) | NFR-01…NFR-21, classified with FURPS+ and with fit criteria |
 | [glossary.md](glossary.md) | Domain terms |
 | [user-stories.md](user-stories.md) | US-01…US-26 with acceptance criteria (GitHub issues #12–#37) |

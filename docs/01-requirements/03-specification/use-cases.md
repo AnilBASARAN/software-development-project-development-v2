@@ -47,10 +47,10 @@ These flows are the direct input for the activity and sequence diagrams in M2.
 | UC-09 | Edit craft | Registered User (owner) | FR-17, FR-18, FR-25 | US-16 | R1 | Casual |
 | UC-10 | Delete craft | Registered User (owner) | FR-19 | US-17 | R1 | Brief |
 | UC-11 | View my crafts | Registered User | FR-20 | US-18 | R1 | Brief |
-| UC-12 | Suggest category | Registered User | FR-22 | US-19 | R1 | Extension of UC-06 |
+| UC-12 | Suggest category | Registered User | FR-22 | US-19 | R1 | Extension of UC-06 and UC-09 |
 | UC-13 | Moderate category suggestions | Moderator | FR-23 | US-20 | R1 | **Fully dressed** |
 | UC-14 | Re-categorise craft | Moderator | FR-24 | US-21 | R1 | Extension of UC-13 |
-| UC-15 | Review craft | Registered User | FR-26, FR-27 | US-23 | R2 | **Fully dressed** |
+| UC-15 | Review craft | Registered User | FR-26, FR-27, FR-31 | US-23 | R2 | **Fully dressed** |
 | UC-16 | Report craft | Registered User | FR-29 | US-25 | R2 | Brief |
 | UC-17 | Handle reports | Moderator | FR-30 | US-26 | R2 | Casual |
 
@@ -190,7 +190,7 @@ The registered user enters their username and password. The system checks the cr
 The visitor opens the craft list. The system shows the first 20 crafts that are not hidden. The visitor can enter a keyword and/or choose a category; the system shows only the crafts that match both. If nothing matches, the system shows "No crafts found". The visitor can go to the next page.
 
 ### UC-09 Edit craft *(casual)*
-The owner opens one of their crafts and selects "Edit". The system shows the filled-in form. The owner changes fields, possibly the location (include UC-07) and the photo (include UC-08), and saves. The system validates the input, stores the changes and updates "last updated". If the user is not the owner, no edit option is shown and the API returns 403.
+The owner opens one of their crafts and selects "Edit". The system shows the filled-in form. The owner changes fields, possibly the location (include UC-07) and the photo (include UC-08), and saves. If no suitable category exists, the owner can suggest one (extend UC-12). The system validates the input, stores the changes and updates "last updated". If the user is not the owner, no edit option is shown and the API returns 403.
 
 ### UC-17 Handle reports *(casual, R2)*
 The moderator opens the open reports. For each one, the moderator views the craft and the reason, then either **hides** the craft (visitors no longer see it; the owner and moderators still do) or **dismisses** the report. Either way, the report is closed.

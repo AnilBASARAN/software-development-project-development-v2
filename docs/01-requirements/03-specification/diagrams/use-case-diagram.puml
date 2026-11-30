@@ -33,7 +33,7 @@ rectangle "Local Craft Discovery Guide" {
   usecase "UC-12\nSuggest category" as UC12
   usecase "UC-07\nSelect approximate\nlocation" as UC07
   usecase "UC-08\nUpload photo" as UC08
-  usecase "UC-09\nEdit craft" as UC09
+  usecase "UC-09\nEdit craft\n--\nextension points:\nno suitable category" as UC09
   usecase "UC-10\nDelete craft" as UC10
   usecase "UC-11\nView my crafts" as UC11
   usecase "UC-15\nReview craft" as UC15 <<R2>>
@@ -71,6 +71,7 @@ UC09 ..> UC08 : <<include>>
 
 UC03a .> UC03 : <<extend>>
 UC12 .> UC06 : <<extend>>\n[no suitable category]
+UC12 .> UC09 : <<extend>>\n[no suitable category]
 UC14 .> UC13 : <<extend>>\n[suggestion approved]
 
 legend right

@@ -58,6 +58,7 @@ A story map arranges stories along the **user journey**: the *backbone* runs lef
 - **AC1** — **Given** a craft with materials "Copper, tin", **when** I search for "copper", **then** the craft is in the results (case-insensitive).
 - **AC2** — **Given** a craft tagged "ottoman", **when** I search for "ottoman", **then** the craft is in the results.
 - **AC3** — **Given** no craft matches, **when** I search for "xyz", **then** I see the message "No crafts found".
+- **AC4** — **Given** a craft with location name "Avanos, Nevşehir", **when** I search for "avanos", **then** the craft is in the results. *(v1.1, D-7)*
 
 ### US-04 — Filter crafts by category
 
@@ -120,6 +121,7 @@ A story map arranges stories along the **user journey**: the *backbone* runs lef
 **Requirements:** FR-09, FR-21, NFR-03, NFR-04, NFR-05 · **Priority:** Must · **Release:** R1 · **Story points:** 5 · **Issue:** #20
 
 - **AC1** — **Given** I am logged in, **when** I submit the form with all required fields, **then** the craft is published and I am its owner.
+- **AC4** — **Given** I fill in everything except the photo, **when** I submit, **then** I see "A photo is required" and nothing is saved. *(v1.1, D-1)*
 - **AC2** — **Given** I leave "materials" empty, **when** I submit, **then** I see an error next to "Materials" and nothing is saved.
 - **AC3** — **Given** I am not logged in, **when** I try to open "Add craft", **then** I am asked to log in.
 
@@ -257,11 +259,12 @@ A story map arranges stories along the **user journey**: the *backbone* runs lef
 
 > **As a** traveler, **I want** to rate and review a craft I visited, **so that** other travelers can trust the place.
 
-**Requirements:** FR-26, FR-27, NFR-13 · **Priority:** Should · **Release:** R2 · **Story points:** 3 · **Issue:** #34
+**Requirements:** FR-26, FR-27, FR-31, NFR-13 · **Priority:** Should · **Release:** R2 · **Story points:** 3 · **Issue:** #34
 
 - **AC1** — **Given** I am logged in and have not reviewed this craft, **when** I give 4 stars and a comment, **then** my review is shown.
 - **AC2** — **Given** I already reviewed this craft, **when** I try to review it again, **then** I am offered to edit my existing review.
 - **AC3** — **Given** I own the craft, **when** I try to review it, **then** I get an error "You cannot review your own craft".
+- **AC4** — **Given** my review exists, **when** I delete it, **then** it disappears and the average rating is recalculated. *(v1.1, FR-31)*
 
 ### US-24 — See the average rating of a craft
 
