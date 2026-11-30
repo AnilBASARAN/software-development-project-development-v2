@@ -37,6 +37,7 @@ Requirements management (IDs, versions, change log, traceability) runs throughou
 | [interviews/](interviews) | Interview guide and transcripts |
 | [questionnaire.md](questionnaire.md) | Survey questions, responses and summary |
 | [brainstorming.md](brainstorming.md) | Workshop notes |
+| [document-analysis.md](document-analysis.md) | Course rules, KVKK/GDPR, competitor review |
 | [raw-needs.md](raw-needs.md) | Consolidated list of stakeholder needs (N-xx), input to analysis |
 
 > **Note:** The stakeholders and their answers are simulated for this course project, but are written to
