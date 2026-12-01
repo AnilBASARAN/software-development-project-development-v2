@@ -43,9 +43,12 @@ The lanes make the **responsibility** of each part visible, and they prepare the
 | Extension 3b (correct name) | Part of the *Approve* action |
 | Extension 4a (category already exists) | Nested decision → **Map to the existing category** (v1.2, CR-01) |
 | Step 5 + extension 5a (move linked craft, unless the owner changed it) | Decision `Linked craft still in "Other"?` in the *System* lane: **the system** moves it (FR-32), not the moderator |
-| Extension 5b (re-categorise other crafts, UC-14 «extend») | Optional decision after approval |
 
-> **Design review finding (CR-01):** the first version of this diagram asked the *moderator* whether crafts in *Other* belonged to the new category. Drawing that decision made it obvious that the system already knew the answer, which led to change request [CR-01](../01-requirements/04-validation/change-requests.md). Modelling is also a validation technique.
+> **Design review findings (CR-01, CR-02):** the first version of this diagram asked the *moderator*, after every approval: *"Do crafts in Other belong to the new category?"*. Reviewing that one decision showed that it mixed **two different cases**:
+> 1. **The craft the suggestion was submitted with** (Mehmet's *Axe* → *Throwable*). Here the system **does** know the answer, because the owner expressed it by suggesting the category. → automated by the system ([CR-01](../01-requirements/04-validation/change-requests.md), FR-32).
+> 2. **Other crafts that their owners simply put in *Other*** (Ahmet's *Throwing knife*). Here **nobody but the owner** knows the answer: not the system, and not the moderator. Checking all of *Other* after every approval would also not scale. → decision removed; the owner can re-categorise at any time ([CR-02](../01-requirements/04-validation/change-requests.md)).
+>
+> Lesson: drawing a decision node forces the question **"who has the information to make this decision?"**. Modelling is also a validation technique.
 
 The status changes (`PENDING → APPROVED / REJECTED`) in the *System* lane are exactly the **transitions** of the state machine for `CategorySuggestion` (#44).
 

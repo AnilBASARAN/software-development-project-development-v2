@@ -238,11 +238,12 @@ A story map arranges stories along the **user journey**: the *backbone* runs lef
 
 ### US-21 — Change the category of any craft
 
-> **As a** moderator, **I want** to change the category of any craft, **so that** crafts filed under Other without a suggestion, or filed wrongly, end up in the right category.
+> **As a** moderator, **I want** to change the category of any craft, **so that** wrongly classified crafts (e.g. reported ones) end up in the right category. *(v1.3, CR-02)*
 
 **Requirements:** FR-24, NFR-13 · **Priority:** Should · **Release:** R1 · **Story points:** 1 · **Issue:** #32
 
-- **AC1** — **Given** a craft in Other and the approved category Basketry, **when** I change its category to Basketry, **then** it is listed under Basketry.
+- **AC1** — **Given** a reported craft "Copper tray" filed under "Textile", **when** I change its category to "Metalwork", **then** it is listed under "Metalwork".
+- **AC2** — **Given** a new category "Throwable" is approved, **when** the approval completes, **then** crafts that their owners placed in "Other" without a suggestion are **not** changed. *(v1.3, CR-02)*
 
 ### US-22 — Add free tags to my craft
 
