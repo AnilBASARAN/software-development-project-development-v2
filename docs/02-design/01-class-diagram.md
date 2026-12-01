@@ -48,6 +48,7 @@ How to read the associations (always read **from one class, through the multipli
 | Craft `1` ◆— `1..5` Photo | A craft has 1 to 5 photos (FR-10 requires one; FR-16 allows up to five). A photo belongs to exactly one craft. |
 | Craft `0..*` — `0..10` Tag | A craft has up to 10 tags (FR-25). A tag can label many crafts (many-to-many). |
 | CategorySuggestion `0..*` — `0..1` Category | An approved suggestion results in one category. A pending or rejected one results in none. |
+| CategorySuggestion `0..*` — `0..1` Craft *submitted with* | A suggestion is linked to the craft it was made for (`0..1`: the craft may be deleted later). *(v1.2, CR-01)* |
 
 ---
 
@@ -82,7 +83,9 @@ How to read the associations (always read **from one class, through the multipli
 | `Craft.isVisibleTo(user)` | FR-01, FR-30 (D-2) | `PUBLISHED` → everyone. `HIDDEN` → only the owner and moderators. |
 | `Craft.hide()` | FR-30 | Sets `status = HIDDEN` |
 | `Craft.changeCategory(c, by)` | FR-24 | Only if `by.canModerate()` |
-| `CategorySuggestion.approve(by, name)` | FR-23 | Creates the `Category`, sets `APPROVED` and `decidedAt` |
+| `CategorySuggestion.approve(by, name)` | FR-23, FR-32 | Creates the `Category`, sets `APPROVED`, `resultingCategory` and `decidedAt`, then calls `moveLinkedCraft()` |
+| `CategorySuggestion.mapTo(existing, by)` | FR-23, FR-32 | Like `approve()`, but uses an existing category instead of creating one *(CR-01)* |
+| `CategorySuggestion.moveLinkedCraft()` (private) | FR-32 | If the linked craft is still in *Other*, moves it to `resultingCategory` *(CR-01)* |
 | `CategorySuggestion.reject(by)` | FR-23 | Sets `REJECTED` |
 | `Tag.getOrCreate(name)` | FR-25 | Lowercases the name and reuses an existing tag |
 | `Report.hideCraft(by)` / `dismiss(by)` | FR-30 | Closes the report with a resolution |
@@ -135,7 +138,7 @@ Most associations are navigable **from the dependent class to the user** (`Craft
 | ApproximateLocation | FR-05, FR-11, FR-12, NFR-16 |
 | Photo | FR-10, FR-16, NFR-17 |
 | Category | FR-04, FR-21, FR-23, FR-24 |
-| CategorySuggestion | FR-22, FR-23 |
+| CategorySuggestion | FR-22, FR-23, FR-32 |
 | Tag | FR-03, FR-25 |
 | Review | FR-26, FR-27, FR-28, FR-31 |
 | Report | FR-29, FR-30 |

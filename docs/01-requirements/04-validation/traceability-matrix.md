@@ -15,11 +15,11 @@
 | N-06 | I need photos. | FR-10, FR-16 |
 | N-07 | I can't tell real handmade from factory products / fake artisans. | FR-09, FR-10, FR-26, FR-29 |
 | N-08 | Don't publish my home address; roughly where is enough. | FR-12, NFR-16 |
-| N-09 | Adding something must be quick and simple, from my phone. | FR-09, FR-11, NFR-03 |
+| N-09 | Adding something must be quick and simple, from my phone. | FR-09, FR-11, FR-32, NFR-03 |
 | N-10 | Information must be kept up to date; I must be able to change or remove it. | FR-17, FR-18, FR-19, FR-20, FR-31, NFR-05 |
 | N-11 | Nobody else should be able to change our entry. | FR-17, FR-18, FR-19, NFR-13 |
 | N-12 | I trust reviews from real visitors. | FR-26, FR-27, FR-28, FR-31 |
-| N-13 | Categories must stay clean — suggestions approved by a moderator. | FR-21, FR-22, FR-23, FR-24, NFR-13 |
+| N-13 | Categories must stay clean — suggestions approved by a moderator. | FR-21, FR-22, FR-23, FR-24, FR-32, NFR-13 |
 | N-14 | Free tags are fine for extra description. | FR-25 |
 | N-15 | Let users report spam/fake entries; moderators remove them. | FR-29, FR-30, NFR-13 |
 | N-16 | I use my phone for everything when travelling. | NFR-03, NFR-08, NFR-18 |
@@ -59,6 +59,7 @@
 | FR-21 | Must | R1 | N-13 | US-09, US-19 | UC-06 | #20, #30 | — | — | — |
 | FR-22 | Must | R1 | N-13 | US-19 | UC-12 | #30 | — | — | — |
 | FR-23 | Must | R1 | N-13 | US-20 | UC-13 | #31 | — | — | — |
+| FR-32 | Must | R1 | N-09, N-13 | US-19, US-20 | UC-13 | #30, #31 | — | — | — |
 | FR-24 | Should | R1 | N-13 | US-21 | UC-14 | #32 | — | — | — |
 | FR-25 | Should | R1 | N-14 | US-22 | UC-06, UC-09 | #33 | — | — | — |
 | FR-26 | Should | R2 | N-07, N-12 | US-23 | UC-15 | #34 | — | — | — |

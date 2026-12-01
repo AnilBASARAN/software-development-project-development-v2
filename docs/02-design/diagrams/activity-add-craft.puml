@@ -1,0 +1,83 @@
+@startuml activity-add-craft
+' Activity diagram for UC-06 Add craft (FR-09..FR-13, FR-21, FR-22, FR-25)
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam swimlane {
+  BorderColor #888888
+}
+title Activity diagram - UC-06 Add craft
+
+|Registered User|
+start
+:Select "Add craft";
+|Web App (React)|
+:Show craft form with
+approved categories;
+|Registered User|
+fork
+  :Enter name, description,
+  materials, production process;
+fork again
+  :Pick a point on the map
+  and enter a location name;
+fork again
+  :Choose a photo and confirm
+  the right to publish it;
+end fork
+if (Suitable category exists?) then (yes)
+  :Choose category;
+else (no)
+  :Choose "Suggest a new category"
+  and enter a name;
+  |Web App (React)|
+  :Set category to "Other" and show:
+  "Listed under Other until approved,
+  then moved automatically";
+endif
+|Registered User|
+:Optionally add measurements,
+tags and practical information;
+repeat
+  |Registered User|
+  :Submit form;
+  note left
+    After a "no", the web app has shown
+    each error next to its field and kept
+    the data; the user corrects it and
+    submits again (UC-06 9a, 9b).
+  end note
+  |Web App (React)|
+  :Send POST /api/crafts
+  (multipart: fields + photo);
+  |API (Django)|
+  :Validate all input
+  on the server (NFR-05);
+repeat while (Input valid?) is (no: 400 + errors per field)
+->yes;
+|API (Django)|
+:Round coordinates to 2 decimals
+(ApproximateLocation.fromExact);
+:Save Craft and Photo,
+owner = current user;
+if (Category suggestion entered?) then (yes)
+  :Save CategorySuggestion
+  (PENDING, linked to the craft);
+else (no)
+endif
+:Return 201 Created;
+|Web App (React)|
+:Show the new craft's
+details page;
+|Registered User|
+stop
+
+note right
+  The user may cancel at any time:
+  the activity ends and nothing is
+  stored (UC-06 extension *a).
+end note
+@enduml

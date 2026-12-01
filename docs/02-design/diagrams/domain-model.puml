@@ -74,6 +74,7 @@ Craft "0..*" -- "0..10" Tag : labelled with >
 
 User "1" -- "0..*" CategorySuggestion : suggests >
 CategorySuggestion "0..*" -- "0..1" Category : results in >
+CategorySuggestion "0..*" -- "0..1" Craft : submitted with >
 
 User "1" -- "0..*" Review : writes >
 Craft "1" *-- "0..*" Review : receives >

@@ -14,7 +14,7 @@ These terms become the candidate **classes** and **attributes** of the domain mo
 | **Contributor** | A registered user who creates content (craft entries, reviews, category suggestions). | — |
 | **Maker** | The artisan who produces the craft. Stored as optional free text on the craft entry. | *Owner* — e.g. a shop owner may create an entry for a maker (CF-3). |
 | **Category** | A moderator-controlled classification of crafts (e.g. Ceramics, Textile & Weaving, Metalwork). Each craft entry has exactly one. Includes the special category *Other*. | *Tag* |
-| **Category suggestion** | A proposal by a registered user for a new category. Has a status: *Pending*, *Approved* or *Rejected*. | — |
+| **Category suggestion** | A proposal by a registered user for a new category, made while creating or editing a craft entry and **linked to that entry**. Has a status: *Pending*, *Approved* or *Rejected*. When approved (or mapped to an existing category), the linked entry moves to that category if it is still in *Other* (FR-32). | — |
 | **Tag** | A free-text keyword added by a contributor (e.g. "ottoman", "gift"). Not moderated. Stored in lowercase. | *Category* |
 | **Approximate location** | Latitude and longitude rounded to 2 decimal places (≈ 1.1 km) plus a human-readable *location name* (e.g. "Avanos, Nevşehir"). The exact position is never stored. | Address |
 | **Production process** | Description of how the craft is made (steps, tools, time). | — |

@@ -48,7 +48,7 @@ These flows are the direct input for the activity and sequence diagrams in M2.
 | UC-10 | Delete craft | Registered User (owner) | FR-19 | US-17 | R1 | Brief |
 | UC-11 | View my crafts | Registered User | FR-20 | US-18 | R1 | Brief |
 | UC-12 | Suggest category | Registered User | FR-22 | US-19 | R1 | Extension of UC-06 and UC-09 |
-| UC-13 | Moderate category suggestions | Moderator | FR-23 | US-20 | R1 | **Fully dressed** |
+| UC-13 | Moderate category suggestions | Moderator | FR-23, FR-32 | US-20 | R1 | **Fully dressed** |
 | UC-14 | Re-categorise craft | Moderator | FR-24 | US-21 | R1 | Extension of UC-13 |
 | UC-15 | Review craft | Registered User | FR-26, FR-27, FR-31 | US-23 | R2 | **Fully dressed** |
 | UC-16 | Report craft | Registered User | FR-29 | US-25 | R2 | Brief |
@@ -85,9 +85,9 @@ These flows are the direct input for the activity and sequence diagrams in M2.
 
 **Extensions (alternative and exception flows)**
 - **4a.** *No suitable category* (extension point **"no suitable category"**):
-  1. The user selects *Other*.
-  2. **Extend: UC-12 *Suggest category*.** The user enters a suggested category name.
-  3. The system stores the suggestion as *Pending*.
+  1. **Extend: UC-12 *Suggest category*.** The user chooses "Suggest a new category" and enters a name (e.g. "Throwable").
+  2. The system automatically sets the category to *Other* and shows the notice: *"Your craft will be listed under Other until a moderator approves your category. It will then be moved automatically."* *(v1.2, CR-01)*
+  3. The system stores the suggestion as *Pending*, **linked to this craft** (when the craft is saved in step 10). *(v1.2, CR-01)*
   4. Continue at step 5.
 - **9a.** *A required field is missing or a value is invalid* (e.g. negative weight):
   1. The system shows an error next to each invalid field (NFR-04) and keeps the entered data.
@@ -115,16 +115,18 @@ These flows are the direct input for the activity and sequence diagrams in M2.
 
 **Main success scenario**
 1. The moderator opens "Category suggestions".
-2. The system lists all *Pending* suggestions with name, description, the suggesting user and the date.
+2. The system lists all *Pending* suggestions with name, description, the suggesting user, the date and the **linked craft**.
 3. The moderator selects a suggestion and chooses **Approve**.
 4. The system creates the category, marks the suggestion *Approved*, and makes it selectable for all users.
-5. Steps 3–4 are repeated until the moderator is finished.
+5. If the linked craft is still in *Other*, the system moves it to the new category (FR-32). *(v1.2, CR-01)*
+6. Steps 3–5 are repeated until the moderator is finished.
 
 **Extensions**
-- **3a.** *The suggestion is a duplicate or unsuitable*: the moderator chooses **Reject**. The system marks it *Rejected*. Continue at step 5.
+- **3a.** *The suggestion is unsuitable* (spam, too vague): the moderator chooses **Reject**. The system marks it *Rejected*; the linked craft stays in *Other*. Continue at step 6.
 - **3b.** *The name needs correcting* (e.g. "basketry " → "Basketry"): the moderator edits the name before approving.
-- **4a.** *A category with the same name already exists* (case-insensitive): the system refuses and shows a message. The moderator rejects the suggestion instead.
-- **4b.** *Suggestion approved* (extension point **"suggestion approved"**): **extend UC-14 *Re-categorise craft***. The moderator moves crafts that were filed under *Other* into the new category.
+- **4a.** *A category with the same name already exists* (case-insensitive), or the suggestion means an existing category ("Ceramic" vs "Ceramics"): the moderator chooses **Map to existing** and selects the category. The system marks the suggestion *Approved* without creating a category. Continue at step 5. *(v1.2, CR-01)*
+- **5a.** *The owner has meanwhile moved the craft to another category*: the system does not change it (FR-32).
+- **5b.** *Suggestion approved* (extension point **"suggestion approved"**): **extend UC-14 *Re-categorise craft***. The moderator moves **other** crafts in *Other* (submitted without a suggestion) into the new category.
 - **2a.** *There are no pending suggestions*: the system shows "Nothing to review".
 
 **Special requirements:** NFR-13. A non-moderator gets 403.
