@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="582px" preserveAspectRatio="none" style="width:948px;height:582px;" version="1.1" viewBox="0 0 948 582" width="948px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Helvetica" font-size="18" lengthAdjust="spacingAndGlyphs" textLength="318" x="318" y="17.4375">State machine - CategorySuggestion</text><ellipse cx="351" cy="39.7793" fill="#000000" rx="10" ry="10" style="stroke: none; stroke-width: 1.0;"/><rect fill="#FFFFFF" height="65.9785" rx="12.5" ry="12.5" style="stroke: #333333; stroke-width: 1.5;" width="296" x="6" y="367.7793"/><line style="stroke: #333333; stroke-width: 1.5;" x1="6" x2="302" y1="394.7188" y2="394.7188"/><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="66" x="121" y="386.3418">Approved</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="276" x="11" y="411.3438">entry / decidedAt = now; decidedBy = moderator</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="147" x="11" y="425.8633">entry / moveLinkedCraft()</text><rect fill="#FFFFFF" height="51.459" rx="12.5" ry="12.5" style="stroke: #333333; stroke-width: 1.5;" width="296" x="640" y="375.2793"/><line style="stroke: #333333; stroke-width: 1.5;" x1="640" x2="936" y1="402.2188" y2="402.2188"/><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="58" x="759" y="393.8418">Rejected</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="276" x="645" y="418.8438">entry / decidedAt = now; decidedBy = moderator</text><path d="M337.5,348.7793 L337.5,396.7793 L302.28,400.7793 L337.5,404.7793 L337.5,453.1563 A0,0 0 0 0 337.5,453.1563 L604.5,453.1563 A0,0 0 0 0 604.5,453.1563 L604.5,358.7793 L594.5,348.7793 L337.5,348.7793 A0,0 0 0 0 337.5,348.7793 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 1.0;"/><path d="M594.5,348.7793 L594.5,358.7793 L604.5,358.7793 L594.5,348.7793 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="120" x="343.5" y="366.373">moveLinkedCraft():</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="148" x="343.5" y="382.1025">if linked craft exists and</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="138" x="343.5" y="397.832">craft.category = Other</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="246" x="343.5" y="413.5615">then craft.category = resultingCategory</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="196" x="343.5" y="429.291">(FR-32). Other crafts in "Other"</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="157" x="343.5" y="445.0205">are not touched (CR-02).</text><path d="M660.5,513.7793 L660.5,570.9678 A0,0 0 0 0 660.5,570.9678 L915.5,570.9678 A0,0 0 0 0 915.5,570.9678 L915.5,523.7793 L905.5,513.7793 L792,513.7793 L788,426.3993 L784,513.7793 L660.5,513.7793 A0,0 0 0 0 660.5,513.7793 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 1.0;"/><path d="M905.5,513.7793 L905.5,523.7793 L915.5,523.7793 L905.5,513.7793 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="227" x="666.5" y="531.373">Approved and Rejected are terminal:</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="234" x="666.5" y="547.1025">no outgoing transitions. The record is</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="233" x="666.5" y="562.832">kept as history (who decided, when).</text><rect fill="#FFFFFF" height="65.9785" rx="12.5" ry="12.5" style="stroke: #333333; stroke-width: 1.5;" width="389" x="156.5" y="158.7793"/><line style="stroke: #333333; stroke-width: 1.5;" x1="156.5" x2="545.5" y1="185.7188" y2="185.7188"/><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="54" x="324" y="177.3418">Pending</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="134" x="161.5" y="202.3438">entry / createdAt = now</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="369" x="161.5" y="216.8633">approve(name) [category name exists] / reply 409 "map instead"</text><!--MD5=[8ada7540ec300fa1cb86aeedeccfdd5d]
+link *start to Pending--><path d="M351,50.1593 C351,70.3793 351,118.9793 351,153.3693 " fill="none" id="*start-&gt;Pending" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="351,158.7593,355,149.7593,351,153.7593,347,149.7593,351,158.7593" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="121" x="388" y="93.373">submit(name, craft)</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="82" x="407.5" y="109.1025">/ link to craft;</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="193" x="352" y="124.832">owner's craft category = Other</text><!--MD5=[04ca4d4d55d6eebc932af56908e0a1d8]
+link Pending to Approved--><path d="M183.91,224.8393 C171.25,232.7993 159.95,242.6393 151,254.7793 C128.31,285.5593 133.6,330.8593 141.66,362.6093 " fill="none" id="Pending-&gt;Approved" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="142.97,367.5793,144.5464,357.8574,141.6968,362.7441,136.8101,359.8945,142.97,367.5793" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="118" x="170.5" y="268.373">approve(by, name)</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="106" x="176.5" y="284.1025">[name not taken]</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="113" x="173" y="299.832">/ create Category;</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="155" x="152" y="315.5615">resultingCategory = new</text><!--MD5=[04ca4d4d55d6eebc932af56908e0a1d8]
+link Pending to Approved--><path d="M348.04,224.7993 C344,252.4493 334.46,292.0393 312,318.7793 C295.64,338.2493 273.42,353.5893 250.81,365.4293 " fill="none" id="Pending-&gt;Approved-1" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="246.29,367.7493,256.1229,367.1889,250.7361,365.4619,252.4631,360.0751,246.29,367.7493" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="123" x="375" y="283.873">mapTo(existing, by)</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="185" x="344" y="299.6025">/ resultingCategory = existing</text><!--MD5=[9c9da58e0b8de51349696bebf068088b]
+link Pending to Rejected--><path d="M460.23,224.8093 C486.12,233.5393 513.36,243.6893 538,254.7793 C614.84,289.3593 698.45,340.9693 746.88,372.3793 " fill="none" id="Pending-&gt;Rejected" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="751.16,375.1693,745.8049,366.9036,746.9714,372.4388,741.4361,373.6054,751.16,375.1693" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="60" x="659" y="291.873">reject(by)</text><!--MD5=[de079f2d8b1089bd5a4980b8bdac6086]
+@startuml state-category-suggestion
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+title State machine - CategorySuggestion
+
+[*] - -> Pending : submit(name, craft)\n/ link to craft;\nowner's craft category = Other
+
+state Pending {
+}
+Pending : entry / createdAt = now
+Pending : approve(name) [category name exists] / reply 409 "map instead"
+
+state Approved
+Approved : entry / decidedAt = now; decidedBy = moderator
+Approved : entry / moveLinkedCraft()
+
+state Rejected
+Rejected : entry / decidedAt = now; decidedBy = moderator
+
+Pending - -> Approved : approve(by, name)\n[name not taken]\n/ create Category;\nresultingCategory = new
+Pending - -> Approved : mapTo(existing, by)\n/ resultingCategory = existing
+Pending - -> Rejected : reject(by)
+
+note right of Approved
+  moveLinkedCraft():
+  if linked craft exists and
+  craft.category = Other
+  then craft.category = resultingCategory
+  (FR-32). Other crafts in "Other"
+  are not touched (CR-02).
+end note
+
+note bottom of Rejected
+  Approved and Rejected are terminal:
+  no outgoing transitions. The record is
+  kept as history (who decided, when).
+end note
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 10:22:07 UTC 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

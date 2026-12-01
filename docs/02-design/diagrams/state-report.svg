@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="535px" preserveAspectRatio="none" style="width:690px;height:535px;" version="1.1" viewBox="0 0 690 535" width="690px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Helvetica" font-size="18" lengthAdjust="spacingAndGlyphs" textLength="199" x="253.5" y="17.4375">State machine - Report</text><!--MD5=[e7e8901402fc9789f28b03b95ad9478d]
+cluster Closed--><rect fill="#FFFFFF" height="138" rx="12.5" ry="12.5" style="stroke: #333333; stroke-width: 1.5;" width="474" x="190.43" y="295.7793"/><rect fill="#FFFFFF" height="85.541" rx="12.5" ry="12.5" style="stroke: #FFFFFF; stroke-width: 1.0;" width="468" x="193.43" y="345.2383"/><line style="stroke: #333333; stroke-width: 1.5;" x1="190.43" x2="664.43" y1="342.2383" y2="342.2383"/><line style="stroke: #333333; stroke-width: 1.5;" x1="190.43" x2="664.43" y1="322.7188" y2="322.7188"/><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="45" x="340.43" y="313.3418">Closed</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="174" x="195.43" y="336.8438">entry / handledBy = moderator</text><rect fill="#FFFFFF" height="51.459" rx="12.5" ry="12.5" style="stroke: #333333; stroke-width: 1.5;" width="176" x="233.43" y="358.7793"/><line style="stroke: #333333; stroke-width: 1.5;" x1="233.43" x2="409.43" y1="385.7188" y2="385.7188"/><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="82" x="280.43" y="377.3418">Craft hidden</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="156" x="238.43" y="402.3438">entry / resolution = HIDDEN</text><rect fill="#FFFFFF" height="51.459" rx="12.5" ry="12.5" style="stroke: #333333; stroke-width: 1.5;" width="196" x="444.43" y="358.7793"/><line style="stroke: #333333; stroke-width: 1.5;" x1="444.43" x2="640.43" y1="385.7188" y2="385.7188"/><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="66" x="509.43" y="377.3418">Dismissed</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="176" x="449.43" y="402.3438">entry / resolution = DISMISSED</text><ellipse cx="321.43" cy="39.7793" fill="#000000" rx="10" ry="10" style="stroke: none; stroke-width: 1.0;"/><rect fill="#FFFFFF" height="65.9785" rx="12.5" ry="12.5" style="stroke: #333333; stroke-width: 1.5;" width="162" x="240.43" y="142.7793"/><line style="stroke: #333333; stroke-width: 1.5;" x1="240.43" x2="402.43" y1="169.7188" y2="169.7188"/><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="36" x="303.43" y="161.3418">Open</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="134" x="245.43" y="186.3438">entry / createdAt = now</text><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="142" x="245.43" y="200.8633">do / listed for moderators</text><ellipse cx="40.43" cy="514.7793" fill="none" rx="10" ry="10" style="stroke: #000000; stroke-width: 1.0;"/><ellipse cx="40.93" cy="515.2793" fill="#000000" rx="6" ry="6" style="stroke: none; stroke-width: 1.0;"/><path d="M437.93,147.2793 L437.93,171.7793 L402.43,175.7793 L437.93,179.7793 L437.93,204.4678 A0,0 0 0 0 437.93,204.4678 L678.93,204.4678 A0,0 0 0 0 678.93,204.4678 L678.93,157.2793 L668.93,147.2793 L437.93,147.2793 A0,0 0 0 0 437.93,147.2793 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 1.0;"/><path d="M668.93,147.2793 L668.93,157.2793 L678.93,157.2793 L668.93,147.2793 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="220" x="443.93" y="164.873">"send craft.hide()" is the event that</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="214" x="443.93" y="180.6025">moves the Craft from Published to</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="213" x="443.93" y="196.332">Hidden in the Craft state machine.</text><!--MD5=[9d2a5aee35b0605085d08414a9b13c01]
+link *start to Open--><path d="M321.43,49.9893 C321.43,67.7693 321.43,107.6893 321.43,137.6193 " fill="none" id="*start-&gt;Open" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="321.43,142.7093,325.43,133.7093,321.43,137.7093,317.43,133.7093,321.43,142.7093" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="156" x="322.43" y="93.373">report(reason, comment)</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="100" x="350.43" y="109.1025">[user logged in]</text><!--MD5=[db9268bb8cacfad2fbd1858684a655f4]
+link Open to CH--><path d="M321.43,209.0493 C321.43,248.5093 321.43,314.7793 321.43,353.2193 " fill="none" id="Open-&gt;CH" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="321.43,358.6793,325.43,349.6793,321.43,353.6793,317.43,349.6793,321.43,358.6793" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="83" x="337.43" y="252.373">hideCraft(by)</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="113" x="322.43" y="268.1025">/ send craft.hide()</text><!--MD5=[a7e0b1a9a94955bcdb108991e0cbada4]
+link Open to DI--><path d="M400.02,208.8693 C415.68,217.2693 431.31,227.2593 444.43,238.7793 C482.08,271.8693 511.98,322.4993 528.43,354.2093 " fill="none" id="Open-&gt;DI" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="530.76,358.7493,530.2124,348.9157,528.4784,354.3002,523.0939,352.5662,530.76,358.7493" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="71" x="474.43" y="260.373">dismiss(by)</text><!--MD5=[340266ed6aca9d6853611d4c089f274c]
+link Open to *end--><path d="M240.32,180.9493 C171.84,189.2593 77.6,213.0393 30.43,279.7793 C-18.77,349.3693 19.29,461.8593 34.71,500.3593 " fill="none" id="Open-&gt;*end" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="36.64,505.0893,36.9487,495.2453,34.7535,500.4588,29.54,498.2637,36.64,505.0893" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="76" x="68.43" y="373.373">craftDeleted</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="150" x="31.43" y="389.1025">(composition: the report</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="111" x="50.93" y="404.832">dies with its craft)</text><!--MD5=[60fe6059248d73373e8bd0db5bb50b79]
+link Closed to *end--><path d="M190.4153,416.5741 C190.2609,417.0002 190.1039,417.4277 189.9442,417.8562 C189.6248,418.7133 189.2946,419.5748 188.9535,420.4389 C187.5887,423.8956 186.0476,427.3954 184.3123,430.8296 C180.8419,437.698 176.595,444.3043 171.43,449.7793 C138.2,484.9893 81.51,503.3093 54.95,510.3293 " fill="none" id="Closed-&gt;*end" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="50.06,511.5793,59.7718,513.2165,54.9031,510.3364,57.7832,505.4676,50.06,511.5793" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="76" x="164.43" y="471.373">craftDeleted</text><!--MD5=[6605d2e08099445c668964516195324c]
+@startuml state-report
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+title State machine - Report
+
+[*] - -> Open : report(reason, comment)\n[user logged in]
+
+Open : entry / createdAt = now
+Open : do / listed for moderators
+
+state Closed {
+  state "Craft hidden" as CH
+  state "Dismissed" as DI
+  CH : entry / resolution = HIDDEN
+  DI : entry / resolution = DISMISSED
+}
+Closed : entry / handledBy = moderator
+
+Open - -> CH : hideCraft(by)\n/ send craft.hide()
+Open - -> DI : dismiss(by)
+
+Open - -> [*] : craftDeleted\n(composition: the report\ndies with its craft)
+Closed - -> [*] : craftDeleted
+
+note right of Open
+  "send craft.hide()" is the event that
+  moves the Craft from Published to
+  Hidden in the Craft state machine.
+end note
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 10:22:07 UTC 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

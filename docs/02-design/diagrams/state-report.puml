@@ -1,0 +1,35 @@
+@startuml state-report
+' State machine of Report (FR-29, FR-30)
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+title State machine - Report
+
+[*] --> Open : report(reason, comment)\n[user logged in]
+
+Open : entry / createdAt = now
+Open : do / listed for moderators
+
+state Closed {
+  state "Craft hidden" as CH
+  state "Dismissed" as DI
+  CH : entry / resolution = HIDDEN
+  DI : entry / resolution = DISMISSED
+}
+Closed : entry / handledBy = moderator
+
+Open --> CH : hideCraft(by)\n/ send craft.hide()
+Open --> DI : dismiss(by)
+
+Open --> [*] : craftDeleted\n(composition: the report\ndies with its craft)
+Closed --> [*] : craftDeleted
+
+note right of Open
+  "send craft.hide()" is the event that
+  moves the Craft from Published to
+  Hidden in the Craft state machine.
+end note
+@enduml
