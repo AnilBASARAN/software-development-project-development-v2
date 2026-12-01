@@ -1,0 +1,76 @@
+@startuml sequence-create-craft
+' Sequence diagram for UC-06 Add craft (FR-09..FR-13, FR-21, FR-22, FR-25, NFR-05, NFR-13)
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+autonumber
+title Sequence diagram - UC-06 Create craft
+
+actor "Registered\nUser" as U
+boundary "CraftForm\n(React)" as UI
+control "CraftViewSet\n(API)" as VS
+control "CraftSerializer" as SER
+participant "ApproximateLocation" as LOC <<dataType>>
+entity "Tag" as TAG
+database "Database" as DB
+
+U -> UI : fill in form, press "Publish"
+activate UI
+UI -> UI : client-side checks\n(required fields, file size)
+UI ->> VS : POST /api/crafts/ (multipart)\nAuthorization: Token <t>
+note left
+  Asynchronous: fetch() returns
+  immediately; the form shows a
+  spinner until the reply arrives.
+end note
+activate VS
+
+alt no valid token
+  VS --> UI : 401 Unauthorized
+  UI --> U : ask to log in
+else authenticated
+  VS -> SER ** : create(data=request.data)
+  VS -> SER : is_valid()
+  activate SER
+  SER -> SER : validate fields, photo,\nmeasurements, category (NFR-05)
+  SER --> VS : valid?
+  deactivate SER
+
+  alt invalid
+    VS --> UI : 400 Bad Request {field: [errors]}
+    UI --> U : show errors next to fields
+  else valid
+    group transaction.atomic [all or nothing - UC-06 minimal guarantee]
+      VS -> SER : save(owner = request.user)
+      activate SER
+      SER -> LOC : fromExact(lat, lon, name)
+      activate LOC
+      LOC --> SER : location (2 decimals)
+      deactivate LOC
+      create entity "craft : Craft" as CR
+      SER -> CR : <<create>>(fields, location, owner)
+      CR -> DB : INSERT craft, photo
+      loop for each tag name (max 10)
+        SER -> TAG : getOrCreate(name.lower())
+        activate TAG
+        TAG -> DB : SELECT / INSERT tag
+        TAG --> SER : tag
+        deactivate TAG
+        SER -> CR : tags.add(tag)
+      end
+      opt user suggested a new category
+        create entity "s : CategorySuggestion" as CS
+        SER -> CS : <<create>>(name, craft, suggestedBy, PENDING)
+        CS -> DB : INSERT suggestion
+      end
+      SER --> VS : craft
+      deactivate SER
+    end
+    VS --> UI : 201 Created {id, ...}
+    UI --> U : show the new craft's details page
+  end
+end
+deactivate VS
+deactivate UI
+@enduml

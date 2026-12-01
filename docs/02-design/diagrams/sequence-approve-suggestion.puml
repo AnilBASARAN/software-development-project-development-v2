@@ -1,0 +1,70 @@
+@startuml sequence-approve-suggestion
+' Sequence diagram for UC-13 Approve a category suggestion (FR-23, FR-32, NFR-13)
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+autonumber
+title Sequence diagram - UC-13 Approve category suggestion
+
+actor Moderator as M
+boundary "SuggestionList\n(React)" as UI
+control "SuggestionViewSet\n(API)" as VS
+entity "s : CategorySuggestion" as S
+entity "Category" as CAT
+entity "craft : Craft" as CR
+database "Database" as DB
+
+M -> UI : press "Approve" (optionally corrected name)
+activate UI
+UI -> VS : POST /api/category-suggestions/{id}/approve {name}
+activate VS
+
+alt user is not a moderator
+  VS --> UI : 403 Forbidden (NFR-13)
+  UI --> M : show error
+else moderator
+  VS -> DB : SELECT suggestion {id}
+  DB --> VS : s
+  VS -> S : approve(by = moderator, name)
+  activate S
+
+  S -> CAT : exists(name, case-insensitive)?
+  activate CAT
+  CAT -> DB : SELECT category WHERE lower(name) = ?
+  CAT --> S : true | false
+  deactivate CAT
+
+  alt category already exists
+    S --> VS : raise DuplicateCategory
+    VS --> UI : 409 Conflict "Category exists - map instead"
+    UI --> M : offer "Map to existing" (FR-23)
+  else new name
+    create entity "c : Category" as C
+    S -> C : <<create>>(name)
+    C -> DB : INSERT category
+    S -> S : status = APPROVED,\nresultingCategory = c, decidedAt = now
+    S -> DB : UPDATE suggestion
+
+    S -> S : moveLinkedCraft()
+    activate S
+    opt linked craft exists and craft.category = Other (FR-32)
+      S -> CR : category = c
+      CR -> DB : UPDATE craft
+    end
+    note right of S
+      Only the craft linked to this
+      suggestion. Other crafts in
+      "Other" are not touched (CR-02).
+    end note
+    deactivate S
+
+    S --> VS : c
+    VS --> UI : 200 OK {category}
+    UI --> M : remove suggestion from list
+  end
+  deactivate S
+end
+deactivate VS
+deactivate UI
+@enduml
