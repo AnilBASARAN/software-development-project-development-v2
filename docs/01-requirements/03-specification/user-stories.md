@@ -220,7 +220,7 @@ A story map arranges stories along the **user journey**: the *backbone* runs lef
 
 **Requirements:** FR-21, FR-22, FR-32 · **Priority:** Must · **Release:** R1 · **Story points:** 2 · **Issue:** #30
 
-- **AC1** — **Given** no category fits, **when** I choose "Other" and suggest "Basketry", **then** my craft is published under Other and the suggestion is Pending and linked to my craft.
+- **AC1** — **Given** no category fits, **when** I choose "Suggest a new category" and enter "Basketry", **then** the category is set to Other automatically, I see a notice that my craft will be moved after approval, and after saving my craft is published under Other with the suggestion Pending and linked to it.
 - **AC2** — **Given** my suggestion is Pending, **when** I open the category list, **then** "Basketry" is not selectable yet.
 - **AC3** — **Given** my craft "Axe" is in Other with the Pending suggestion "Throwable", **when** a moderator approves it, **then** my craft is listed under "Throwable" without any action by me. *(v1.2, CR-01)*
 - **AC4** — **Given** my suggestion is Pending and I have meanwhile changed my craft to "Metalwork", **when** the suggestion is approved, **then** my craft stays in "Metalwork". *(v1.2, CR-01)*

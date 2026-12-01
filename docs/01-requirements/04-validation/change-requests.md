@@ -47,6 +47,13 @@ Found with the [traceability matrix](traceability-matrix.md), starting from FR-2
 | Activity diagram UC-13 | Automatic move by the system; "map to existing" branch |
 | Code / tests | Not written yet (M3), so there is **no rework cost**. This is why finding it during design is cheap. |
 
+### User interface rule (added during the CR review)
+The user cannot be expected to know this process. Therefore:
+- The form offers **"Suggest a new category"** instead of asking the user to pick *Other* themselves. Choosing it **sets the category to *Other* automatically**.
+- A notice explains: *"Your craft will be listed under Other until a moderator approves your category. It will then be moved automatically."*
+
+This is part of FR-22 (v1.2) and US-19 AC1. It supports NFR-03 (quick contribution) and NFR-04 (clear messages).
+
 ### Edge cases decided
 
 | Case | Behaviour |

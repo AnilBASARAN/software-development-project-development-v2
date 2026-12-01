@@ -85,8 +85,8 @@ These flows are the direct input for the activity and sequence diagrams in M2.
 
 **Extensions (alternative and exception flows)**
 - **4a.** *No suitable category* (extension point **"no suitable category"**):
-  1. The user selects *Other*.
-  2. **Extend: UC-12 *Suggest category*.** The user enters a suggested category name.
+  1. **Extend: UC-12 *Suggest category*.** The user chooses "Suggest a new category" and enters a name (e.g. "Throwable").
+  2. The system automatically sets the category to *Other* and shows the notice: *"Your craft will be listed under Other until a moderator approves your category. It will then be moved automatically."* *(v1.2, CR-01)*
   3. The system stores the suggestion as *Pending*, **linked to this craft** (when the craft is saved in step 10). *(v1.2, CR-01)*
   4. Continue at step 5.
 - **9a.** *A required field is missing or a value is invalid* (e.g. negative weight):
