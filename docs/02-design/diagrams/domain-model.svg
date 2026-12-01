@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="856px" preserveAspectRatio="none" style="width:551px;height:856px;" version="1.1" viewBox="0 0 551 856" width="551px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Helvetica" font-size="18" lengthAdjust="spacingAndGlyphs" textLength="380" x="102.01" y="17.4375">Domain model - Local Craft Discovery Guide</text><!--MD5=[3fd616f346a44cd59a91eb10b19e157c]
+class User--><rect fill="#FFFFFF" height="72.4482" id="User" style="stroke: #333333; stroke-width: 1.5;" width="76" x="147.01" y="29.7793"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="27" x="171.51" y="46.4043">User</text><line style="stroke: #333333; stroke-width: 1.5;" x1="148.01" x2="222.01" y1="54.2988" y2="54.2988"/><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="52" x="153.01" y="68.9551">username</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="28" x="153.01" y="82.2646">email</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="64" x="153.01" y="95.5742">isModerator</text><!--MD5=[e4abc59f29d56e7ecb6eb5259e826b5b]
+class Craft--><rect fill="#FFFFFF" height="232.1631" id="Craft" style="stroke: #333333; stroke-width: 1.5;" width="116" x="150.01" y="463.7793"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="29" x="193.51" y="480.4043">Craft</text><line style="stroke: #333333; stroke-width: 1.5;" x1="151.01" x2="265.01" y1="488.2988" y2="488.2988"/><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="29" x="156.01" y="502.9551">name</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="60" x="156.01" y="516.2646">description</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="104" x="156.01" y="529.5742">culturalBackground</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="48" x="156.01" y="542.8838">materials</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="101" x="156.01" y="556.1934">productionProcess</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="43" x="156.01" y="569.5029">location</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="36" x="156.01" y="582.8125">weight</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="39" x="156.01" y="596.1221">volume</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="62" x="156.01" y="609.4316">makerName</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="66" x="156.01" y="622.7412">whereToBuy</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="40" x="156.01" y="636.0508">contact</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="76" x="156.01" y="649.3604">openingHours</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="94" x="156.01" y="662.6699">visitorsCanWatch</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="33" x="156.01" y="675.9795">status</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="64" x="156.01" y="689.2891">lastUpdated</text><!--MD5=[a805b40f8193e3b705560a3818c5c109]
+class Photo--><rect fill="#FFFFFF" height="59.1387" id="Photo" style="stroke: #333333; stroke-width: 1.5;" width="47" x="163.51" y="779.2793"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="33" x="170.51" y="795.9043">Photo</text><line style="stroke: #333333; stroke-width: 1.5;" x1="164.51" x2="209.51" y1="803.7988" y2="803.7988"/><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="32" x="169.51" y="818.4551">image</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="35" x="169.51" y="831.7646">isMain</text><!--MD5=[a96594a83e2ecdc78cbf17c2ddf01934]
+class Category--><rect fill="#FFFFFF" height="59.1387" id="Category" style="stroke: #333333; stroke-width: 1.5;" width="72" x="189.01" y="327.7793"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="53" x="198.51" y="344.4043">Category</text><line style="stroke: #333333; stroke-width: 1.5;" x1="190.01" x2="260.01" y1="352.2988" y2="352.2988"/><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="29" x="195.01" y="366.9551">name</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="60" x="195.01" y="380.2646">description</text><!--MD5=[3e8179cd84795730ea31791931d94d9e]
+class CategorySuggestion--><rect fill="#FFFFFF" height="72.4482" id="CategorySuggestion" style="stroke: #333333; stroke-width: 1.5;" width="122" x="181.01" y="178.7793"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="116" x="184.01" y="195.4043">CategorySuggestion</text><line style="stroke: #333333; stroke-width: 1.5;" x1="182.01" x2="302.01" y1="203.2988" y2="203.2988"/><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="29" x="187.01" y="217.9551">name</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="60" x="187.01" y="231.2646">description</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="33" x="187.01" y="244.5742">status</text><!--MD5=[39d6d2ea03de602dbf4d534e70c872a9]
+class Tag--><rect fill="#FFFFFF" height="45.8291" id="Tag" style="stroke: #333333; stroke-width: 1.5;" width="41" x="262.51" y="785.7793"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="22" x="272.01" y="802.4043">Tag</text><line style="stroke: #333333; stroke-width: 1.5;" x1="263.51" x2="302.51" y1="810.2988" y2="810.2988"/><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="29" x="268.51" y="824.9551">name</text><!--MD5=[eb0e8f8ddfdc21c3fdb48447501fec67]
+class Review--><rect fill="#FFFFFF" height="59.1387" id="Review" style="stroke: #333333; stroke-width: 1.5;" width="62" x="19.01" y="779.2793"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="42" x="29.01" y="795.9043">Review</text><line style="stroke: #333333; stroke-width: 1.5;" x1="20.01" x2="80.01" y1="803.7988" y2="803.7988"/><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="31" x="25.01" y="818.4551">rating</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="50" x="25.01" y="831.7646">comment</text><!--MD5=[f00dbe8c0302c6aec2cb26b3c659c8fc]
+class Report--><rect fill="#FFFFFF" height="72.4482" id="Report" style="stroke: #333333; stroke-width: 1.5;" width="62" x="433.01" y="772.7793"/><text fill="#000000" font-family="Helvetica" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="38" x="445.01" y="789.4043">Report</text><line style="stroke: #333333; stroke-width: 1.5;" x1="434.01" x2="494.01" y1="797.2988" y2="797.2988"/><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="36" x="439.01" y="811.9551">reason</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="50" x="439.01" y="825.2646">comment</text><text fill="#000000" font-family="Helvetica" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="33" x="439.01" y="838.5742">status</text><!--MD5=[a4e6141a2434c4ceca0ca3fd4746a9ad]
+link User to Craft--><path d="M176.31,101.8293 C171.31,123.7793 165.54,152.7493 163.01,178.7793 C153.67,274.7593 167.48,383.4993 182.19,463.3493 " fill="none" id="User-Craft" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="34" x="163.01" y="294.373">owns</text><polygon fill="#000000" points="175.51,303.5088,178.51,309.5088,181.51,303.5088,175.51,303.5088" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="5" x="169.175" y="122.7516">1</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="23" x="156.6826" y="452.6355">0..*</text><!--MD5=[034ae501365800af509067f7d34f5e74]
+reverse link Category to Craft--><path d="M221.78,400.1993 C220.37,418.4693 218.64,440.8593 216.9,463.5293 " fill="none" id="Category&lt;-Craft" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#FFFFFF" points="222.79,387.1093,218.3402,392.7837,221.8666,399.0737,226.3164,393.3993,222.79,387.1093" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="57" x="222.01" y="430.373">classifies</text><polygon fill="#000000" points="246.01,439.5088,249.01,445.5088,252.01,439.5088,246.01,439.5088" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="5" x="216.8165" y="407.4633">1</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="23" x="193.7246" y="452.8276">0..*</text><!--MD5=[8ec3977166f2008775516f81d886e0e6]
+reverse link Craft to Photo--><path d="M185.61,709.2193 C185,714.8093 184.46,720.3393 184.01,725.7793 C183.39,733.3093 183.84,735.2293 184.01,742.7793 C184.28,754.6393 184.84,767.6993 185.4,778.9893 " fill="none" id="Craft&lt;-Photo" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="187.17,696.1193,182.4865,701.6024,185.7465,708.0346,190.43,702.5514,187.17,696.1193" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="41" x="185.01" y="739.373">shows</text><polygon fill="#000000" points="201.01,748.5088,204.01,754.5088,207.01,748.5088,201.01,748.5088" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="5" x="180.6748" y="716.6647">1</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="21" x="161.5996" y="768.028">1..5</text><!--MD5=[caa55239a8f9adec6837212f88b72199]
+link Craft to Tag--><path d="M246.06,695.9393 C257.37,730.1793 268.62,764.2193 275.68,785.5893 " fill="none" id="Craft-Tag" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="78" x="262.01" y="739.373">labelled with</text><polygon fill="#000000" points="296.51,748.5088,299.51,754.5088,302.51,748.5088,296.51,748.5088" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="23" x="224.7609" y="716.4732">0..*</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="29" x="240.5403" y="774.6781">0..10</text><!--MD5=[e84a0d0c9034825af5d34dd9e47a1bfa]
+link User to CategorySuggestion--><path d="M198.66,101.9893 C207.65,125.1793 219.38,155.4193 228.37,178.5993 " fill="none" id="User-CategorySuggestion" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="57" x="217.01" y="145.373">suggests</text><polygon fill="#000000" points="241.01,154.5088,244.01,160.5088,247.01,154.5088,241.01,154.5088" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="5" x="195.7855" y="122.9421">1</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="23" x="200.4206" y="167.6212">0..*</text><!--MD5=[3eac2753ee4efd7874b5a97a06b6e133]
+link CategorySuggestion to Category--><path d="M237.76,250.8693 C234.89,274.6093 231.15,305.5493 228.46,327.7693 " fill="none" id="CategorySuggestion-Category" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="57" x="236.01" y="294.373">results in</text><polygon fill="#000000" points="260.01,303.5088,263.01,309.5088,266.01,303.5088,260.01,303.5088" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="23" x="211.7577" y="271.7992">0..*</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="21" x="205.8297" y="316.8728">0..1</text><!--MD5=[6415063213547b35a52066d7b53eb916]
+link User to Review--><path d="M146.97,81.1593 C98.53,102.2393 21.01,146.4793 21.01,213.7793 C21.01,213.7793 21.01,213.7793 21.01,580.7793 C21.01,652.6893 35.51,736.3893 44,779.2593 " fill="none" id="User-Review" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="38" x="22.01" y="362.373">writes</text><polygon fill="#000000" points="36.51,371.5088,39.51,377.5088,42.51,371.5088,36.51,371.5088" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="5" x="133.9887" y="80.3321">1</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="23" x="16.9508" y="768.3605">0..*</text><!--MD5=[ec2eac5163f98cc9d7fab8d5b30cbb1d]
+reverse link Craft to Review--><path d="M142.2,675.3193 C116.15,712.7493 88.13,753.0093 69.91,779.1893 " fill="none" id="Craft&lt;-Review" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="149.85,664.3393,143.1392,666.9784,142.9941,674.188,149.705,671.5489,149.85,664.3393" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="53" x="107.01" y="739.373">receives</text><polygon fill="#000000" points="129.01,748.5088,132.01,754.5088,135.01,748.5088,129.01,748.5088" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="5" x="137.0779" y="671.8426">1</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="23" x="48.8525" y="768.2743">0..*</text><!--MD5=[b1ce83990aa10fef32912eaa0d3da128]
+link User to Report--><path d="M223.16,66.8793 C309.42,69.3093 512.01,88.3593 512.01,213.7793 C512.01,213.7793 512.01,213.7793 512.01,580.7793 C512.01,649.8593 490.47,728.2593 476.25,772.4893 " fill="none" id="User-Report" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="26" x="513.01" y="362.373">files</text><polygon fill="#000000" points="521.51,371.5088,524.51,377.5088,527.51,371.5088,521.51,371.5088" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="5" x="230.9089" y="63.2799">1</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="23" x="453.3911" y="761.7624">0..*</text><!--MD5=[6dd2a9acf2de26974871208f5ca1cd1d]
+reverse link Craft to Report--><path d="M276.05,641.1193 C326.98,686.2693 394.26,745.9293 432.97,780.2593 " fill="none" id="Craft&lt;-Report" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="266.1,632.2893,267.9346,639.2631,275.0776,640.2518,273.243,633.278,266.1,632.2893" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="58" x="389.01" y="739.373">concerns</text><polygon fill="#000000" points="450.01,733.144,456.01,736.144,450.01,739.144,450.01,733.144" style="stroke: #000000; stroke-width: 1.0;"/><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="5" x="273.8631" y="635.6862">1</text><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="23" x="402.1267" y="771.2378">0..*</text><!--MD5=[12e198af53113e320afa521eaf1fb9c0]
+@startuml domain-model
+hide circle
+hide methods
+hide empty members
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+title Domain model - Local Craft Discovery Guide
+
+class User {
+  username
+  email
+  isModerator
+}
+
+class Craft {
+  name
+  description
+  culturalBackground
+  materials
+  productionProcess
+  location
+  weight
+  volume
+  makerName
+  whereToBuy
+  contact
+  openingHours
+  visitorsCanWatch
+  status
+  lastUpdated
+}
+
+class Photo {
+  image
+  isMain
+}
+
+class Category {
+  name
+  description
+}
+
+class CategorySuggestion {
+  name
+  description
+  status
+}
+
+class Tag {
+  name
+}
+
+class Review {
+  rating
+  comment
+}
+
+class Report {
+  reason
+  comment
+  status
+}
+
+User "1" - - "0..*" Craft : owns >
+Category "1" o- - "0..*" Craft : classifies >
+Craft "1" *- - "1..5" Photo : shows >
+Craft "0..*" - - "0..10" Tag : labelled with >
+
+User "1" - - "0..*" CategorySuggestion : suggests >
+CategorySuggestion "0..*" - - "0..1" Category : results in >
+
+User "1" - - "0..*" Review : writes >
+Craft "1" *- - "0..*" Review : receives >
+
+User "1" - - "0..*" Report : files >
+Craft "1" *- - "0..*" Report : concerns >
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 10:22:07 UTC 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>
