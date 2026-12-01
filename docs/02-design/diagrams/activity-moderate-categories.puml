@@ -1,0 +1,52 @@
+@startuml activity-moderate-categories
+' Activity diagram for UC-13 Moderate category suggestions (FR-23) + UC-14 (FR-24)
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam swimlane {
+  BorderColor #888888
+}
+title Activity diagram - UC-13 Moderate category suggestions
+
+|Moderator|
+start
+:Open "Category suggestions";
+|System|
+:Load suggestions with
+status PENDING;
+while (Pending suggestion left\nand moderator continues?) is (yes)
+  |Moderator|
+  :Select a suggestion and review
+  name, description, suggester;
+  if (Decision?) then (approve)
+    :Optionally correct
+    the name;
+    |System|
+    if (Category with this name\nalready exists?) then (no)
+      :Create Category;
+      :Mark suggestion APPROVED,
+      set decidedAt;
+      |Moderator|
+      if (Crafts in "Other" belong\nto the new category?) then (yes)
+        :Re-categorise those crafts
+        (UC-14, extension);
+      else (no)
+      endif
+    else (yes)
+      |System|
+      :Show "Category already exists"
+      (suggestion stays PENDING);
+    endif
+  else (reject)
+    |System|
+    :Mark suggestion REJECTED,
+    set decidedAt;
+  endif
+endwhile (no)
+|Moderator|
+:Close the suggestion list;
+stop
+@enduml
