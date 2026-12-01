@@ -47,9 +47,10 @@
 | ID | Requirement | Source | Pri. | Rel. | V |
 | --- | --- | --- | --- | --- | --- |
 | FR-21 | The system shall require each *craft entry* to have exactly one *category*, chosen from the **approved** categories. The approved categories shall always include *Other*. | N-13 | Must | R1 | T |
-| FR-22 | The system shall allow a *registered user* to submit a *category suggestion* with a name and an optional description. A new suggestion has the status *Pending*. | N-13 | Must | R1 | T |
-| FR-23 | The system shall allow a *moderator* to list *Pending* suggestions and to approve or reject each one. Approved suggestions shall become selectable categories; rejected ones shall not. | N-13 | Must | R1 | T |
-| FR-24 | The system shall allow a *moderator* to change the *category* of any *craft entry*. | N-13 (CF-2) | Should | R1 | T |
+| FR-22 | The system shall allow a *registered user* to submit a *category suggestion* with a name and an optional description, while creating or editing a *craft entry*. The suggestion shall be linked to that entry. A new suggestion has the status *Pending*. *(v1.2, CR-01)* | N-13 | Must | R1 | T |
+| FR-23 | The system shall allow a *moderator* to list *Pending* suggestions, each with its linked *craft entry*, and to **approve**, **reject** or **map** each one to an existing *category*. Approving creates a new selectable category; mapping uses the existing one; rejected names shall never become categories. *(v1.2, CR-01)* | N-13 | Must | R1 | T |
+| FR-32 | When a *category suggestion* is approved or mapped, the system shall automatically move the linked *craft entry* to the resulting *category* **if the entry is still in *Other***. If the owner has meanwhile chosen another category, the entry shall not be changed. *(v1.2, new, CR-01)* | N-13, N-09 | Must | R1 | T |
+| FR-24 | The system shall allow a *moderator* to change the *category* of any *craft entry* (for entries not covered by FR-32, e.g. placed in *Other* without a suggestion). *(v1.2)* | N-13 (CF-2) | Should | R1 | T |
 | FR-25 | The system shall allow the *owner* to add up to 10 *tags* to a *craft entry*. Tags shall be stored in lowercase and reused if they already exist. | N-14 | Should | R1 | T |
 
 ## 3.6 Reviews (F4)
@@ -83,10 +84,10 @@ These are recorded so that their absence is a **decision**, not an oversight.
 
 | Priority | Count | R1 | R2 |
 | --- | :-: | :-: | :-: |
-| Must | 17 | 17 | – |
+| Must | 18 | 18 | – |
 | Should | 12 | 4 | 8 |
 | Could | 2 | – | 2 |
-| **Total** | **31** | **21** | **10** |
+| **Total** | **32** | **22** | **10** |
 
 ---
 

@@ -218,24 +218,27 @@ A story map arranges stories along the **user journey**: the *backbone* runs lef
 
 > **As a** contributor, **I want** to suggest a new category when none fits, **so that** my craft is classified correctly in the future.
 
-**Requirements:** FR-21, FR-22 · **Priority:** Must · **Release:** R1 · **Story points:** 2 · **Issue:** #30
+**Requirements:** FR-21, FR-22, FR-32 · **Priority:** Must · **Release:** R1 · **Story points:** 2 · **Issue:** #30
 
-- **AC1** — **Given** no category fits, **when** I choose "Other" and suggest "Basketry", **then** my craft is published under Other and the suggestion is Pending.
+- **AC1** — **Given** no category fits, **when** I choose "Other" and suggest "Basketry", **then** my craft is published under Other and the suggestion is Pending and linked to my craft.
 - **AC2** — **Given** my suggestion is Pending, **when** I open the category list, **then** "Basketry" is not selectable yet.
+- **AC3** — **Given** my craft "Axe" is in Other with the Pending suggestion "Throwable", **when** a moderator approves it, **then** my craft is listed under "Throwable" without any action by me. *(v1.2, CR-01)*
+- **AC4** — **Given** my suggestion is Pending and I have meanwhile changed my craft to "Metalwork", **when** the suggestion is approved, **then** my craft stays in "Metalwork". *(v1.2, CR-01)*
 
 ### US-20 — Approve or reject category suggestions
 
 > **As a** moderator, **I want** to approve or reject category suggestions, **so that** the category list stays clean.
 
-**Requirements:** FR-23, NFR-13 · **Priority:** Must · **Release:** R1 · **Story points:** 3 · **Issue:** #31
+**Requirements:** FR-23, FR-32, NFR-13 · **Priority:** Must · **Release:** R1 · **Story points:** 3 · **Issue:** #31
 
 - **AC1** — **Given** a Pending suggestion "Basketry", **when** I approve it, **then** "Basketry" becomes selectable for everyone.
 - **AC2** — **Given** a Pending suggestion "pottery stuff", **when** I reject it, **then** it never appears in the category list.
 - **AC3** — **Given** I am not a moderator, **when** I try to approve a suggestion, **then** I get 403 Forbidden.
+- **AC4** — **Given** a Pending suggestion "Ceramic" and the existing category "Ceramics", **when** I map it to "Ceramics", **then** no new category is created and the linked craft moves to "Ceramics". *(v1.2, CR-01)*
 
 ### US-21 — Change the category of any craft
 
-> **As a** moderator, **I want** to change the category of any craft, **so that** crafts filed under Other can be moved to a newly approved category.
+> **As a** moderator, **I want** to change the category of any craft, **so that** crafts filed under Other without a suggestion, or filed wrongly, end up in the right category.
 
 **Requirements:** FR-24, NFR-13 · **Priority:** Should · **Release:** R1 · **Story points:** 1 · **Issue:** #32
 

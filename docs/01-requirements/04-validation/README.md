@@ -84,7 +84,7 @@ flowchart LR
 
 ## 5. Baseline and change control
 
-With validation complete, the requirements are **baselined as v1.1** (2026-11-30). From now on, changes follow a controlled process:
+With validation complete, the requirements are **baselined as v1.1** (2026-11-30). From now on, changes follow a controlled process (log: [change-requests.md](change-requests.md)):
 
 ```mermaid
 flowchart LR
@@ -101,6 +101,7 @@ flowchart LR
 | --- | --- | --- |
 | 1.0 | 2026-11-30 | First complete SRS: FR-01…FR-30, NFR-01…NFR-21, US-01…US-26, UC-01…UC-17 |
 | 1.1 | 2026-11-30 | Validation fixes D-1…D-8. New FR-31. Photo required. Hidden entries 404 for visitors. UC-12 also extends UC-09. |
+| 1.2 | 2026-12-01 | [CR-01](change-requests.md): category suggestion linked to its craft; approved/mapped suggestion moves the craft (new FR-32); FR-22, FR-23, FR-24, US-19, US-20, US-21, UC-06, UC-13 updated |
 
 ---
 
