@@ -1,0 +1,84 @@
+@startuml use-case-diagram
+' UML Use Case Diagram - Local Craft Discovery Guide
+' Render: scripts/render-diagrams.sh
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<R2>> #EEEEEE
+}
+skinparam actorStyle awesome
+
+actor "Visitor" as V
+actor "Registered\nUser" as U
+actor "Moderator" as M
+actor "OpenStreetMap\n<<system>>" as OSM
+
+' Actor generalization: a Registered User can do everything a Visitor can, etc.
+V <|-- U
+U <|-- M
+
+rectangle "Local Craft Discovery Guide" {
+  usecase "UC-01\nBrowse & search crafts" as UC01
+  usecase "UC-02\nView craft details" as UC02
+  usecase "UC-03\nExplore crafts on map\n--\nextension points:\nlocate user" as UC03
+  usecase "UC-03a\nCentre map on\nmy position" as UC03a <<R2>>
+  usecase "UC-04\nRegister" as UC04
+
+  usecase "UC-05\nLog in / log out" as UC05
+  usecase "UC-06\nAdd craft\n--\nextension points:\nno suitable category" as UC06
+  usecase "UC-12\nSuggest category" as UC12
+  usecase "UC-07\nSelect approximate\nlocation" as UC07
+  usecase "UC-08\nUpload photo" as UC08
+  usecase "UC-09\nEdit craft\n--\nextension points:\nno suitable category" as UC09
+  usecase "UC-10\nDelete craft" as UC10
+  usecase "UC-11\nView my crafts" as UC11
+  usecase "UC-15\nReview craft" as UC15 <<R2>>
+  usecase "UC-16\nReport craft" as UC16 <<R2>>
+
+  usecase "UC-13\nModerate category\nsuggestions\n--\nextension points:\nsuggestion approved" as UC13
+  usecase "UC-14\nRe-categorise craft" as UC14
+  usecase "UC-17\nHandle reports" as UC17 <<R2>>
+}
+
+' Associations (plain lines, no arrowheads)
+V -- UC01
+V -- UC02
+V -- UC03
+V -- UC04
+
+U -- UC05
+U -- UC06
+U -- UC09
+U -- UC10
+U -- UC11
+U -- UC15
+U -- UC16
+
+M -- UC13
+M -- UC14
+M -- UC17
+
+UC03 -- OSM
+
+UC06 ..> UC07 : <<include>>
+UC06 ..> UC08 : <<include>>
+UC09 ..> UC07 : <<include>>
+UC09 ..> UC08 : <<include>>
+
+UC03a .> UC03 : <<extend>>
+UC12 .> UC06 : <<extend>>\n[no suitable category]
+UC12 .> UC09 : <<extend>>\n[no suitable category]
+UC14 .> UC13 : <<extend>>\n[suggestion approved]
+
+legend right
+  Grey = release R2 (Final)
+  White = release R1 (MVP)
+  Login is a **precondition** of the
+  Registered User's use cases,
+  not an <<include>>.
+endlegend
+@enduml

@@ -24,8 +24,8 @@
 
 | ID | Requirement | Source | Pri. | Rel. | V |
 | --- | --- | --- | --- | --- | --- |
-| FR-09 | The system shall allow a *registered user* to create a *craft entry*. **Required:** name, *category*, description, *materials*, *production process*, *approximate location*. **Optional:** cultural background. | N-04, N-05, N-07, N-09 | Must | R1 | T |
-| FR-10 | The system shall allow the *owner* to attach **one** photo (JPEG, PNG or WebP, at most 5 MB) to a *craft entry*. | N-06, N-07 | Must | R1 | T |
+| FR-09 | The system shall allow a *registered user* to create a *craft entry*. **Required:** name, *category*, description, *materials*, *production process*, *approximate location* and one photo (FR-10). **Optional:** cultural background. *(v1.1: photo made required, D-1)* | N-04, N-05, N-07, N-09 | Must | R1 | T |
+| FR-10 | The system shall require the *owner* to attach **one** photo (JPEG, PNG or WebP, at most 5 MB) to a *craft entry* and allow it to be replaced. | N-06, N-07 | Must | R1 | T |
 | FR-11 | The system shall allow the user to set the location of a *craft entry* by selecting a point on a map, and to enter a location name (e.g. "Avanos, Nevşehir"). | N-02, N-09 | Must | R1 | D |
 | FR-12 | The system shall round latitude and longitude to two decimal places **before storing** them. | N-08 | Must | R1 | T |
 | FR-13 | The system shall allow the *owner* to enter optional *measurements*: weight in grams and volume in litres, as positive numbers. | N-20 | Should | R1 | T |
@@ -57,7 +57,8 @@
 | ID | Requirement | Source | Pri. | Rel. | V |
 | --- | --- | --- | --- | --- | --- |
 | FR-26 | The system shall allow a *registered user* to write a *review* of a *craft entry*: a rating of 1 to 5 stars and an optional comment of at most 1000 characters. | N-12, N-07 | Should | R2 | T |
-| FR-27 | The system shall allow at most one *review* per user per *craft entry*, shall not allow the *owner* to review their own entry, and shall allow the author to edit or delete their *review*. | N-12, N-23 | Should | R2 | T |
+| FR-27 | The system shall allow at most one *review* per user per *craft entry* and shall not allow the *owner* to review their own entry. *(v1.1: split, D-3)* | N-12, N-23 | Should | R2 | T |
+| FR-31 | The system shall allow the author of a *review* to edit or delete it. *(v1.1: split from FR-27, D-3)* | N-12, N-10 | Should | R2 | T |
 | FR-28 | The system shall display the average rating and the number of *reviews* on the list and on the details page of a *craft entry*. | N-12 | Should | R2 | T |
 
 ## 3.7 Reporting and moderation (F4)
@@ -65,7 +66,7 @@
 | ID | Requirement | Source | Pri. | Rel. | V |
 | --- | --- | --- | --- | --- | --- |
 | FR-29 | The system shall allow a *registered user* to *report* a *craft entry* with a reason (spam, not handmade, wrong information, offensive, other) and an optional comment. | N-15, N-07 | Should | R2 | T |
-| FR-30 | The system shall allow a *moderator* to list open *reports* and, for each, either **hide** the reported *craft entry* or **dismiss** the report. *Hidden* entries shall not be shown to *visitors*. | N-15 | Should | R2 | T |
+| FR-30 | The system shall allow a *moderator* to list open *reports* and, for each, either **hide** the reported *craft entry* or **dismiss** the report. *Hidden* entries shall not be shown to *visitors* in lists, on the map or on their details page (which returns "not found"); they remain visible to the *owner* and *moderators*. *(v1.1, D-2)* | N-15 | Should | R2 | T |
 
 ## Won't have (this time)
 
@@ -83,9 +84,9 @@ These are recorded so that their absence is a **decision**, not an oversight.
 | Priority | Count | R1 | R2 |
 | --- | :-: | :-: | :-: |
 | Must | 17 | 17 | – |
-| Should | 11 | 4 | 7 |
+| Should | 12 | 4 | 8 |
 | Could | 2 | – | 2 |
-| **Total** | **30** | **21** | **9** |
+| **Total** | **31** | **21** | **10** |
 
 ---
 

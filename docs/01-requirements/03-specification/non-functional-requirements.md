@@ -19,7 +19,7 @@ Each NFR has a **fit criterion**: a measurable condition that tells us whether t
 | ID | Requirement | Fit criterion | Source | Pri. | V |
 | --- | --- | --- | --- | --- | --- |
 | NFR-05 | All input shall be validated on the **server**, independent of client-side checks. | API tests that send invalid data directly (missing required fields, negative measurements, coordinates outside ±90/±180, files > 5 MB or of the wrong type) receive HTTP 400 and nothing is stored. | N-10, N-20 | Must | T |
-| NFR-06 | No data shall be lost when the application restarts or is redeployed. | After a redeploy, all crafts, users and photos created before it are still available. | — | Should | D |
+| NFR-06 | No data shall be lost when the application restarts or is redeployed. | After a redeploy, all crafts, users and photos created before it are still available. *(v1.1, D-4: Render's free tier has an ephemeral file system, so photos must be stored outside the web service, e.g. in object storage. To be decided in the deployment design, M2.)* | — | Should | D |
 
 ## Performance (P)
 
@@ -51,7 +51,7 @@ Each NFR has a **fit criterion**: a measurable condition that tells us whether t
 
 | ID | Requirement | Fit criterion | Source | Pri. | V |
 | --- | --- | --- | --- | --- | --- |
-| NFR-18 | The user interface shall work on mobile and desktop browsers. | All pages are usable without horizontal scrolling at widths **≥ 360 px** in the latest Chrome, Safari and Firefox. | N-16 | Must | T |
+| NFR-18 | The user interface shall work on mobile and desktop browsers. | All pages are usable without horizontal scrolling at widths **≥ 360 px** in the versions of Chrome, Safari and Firefox released in the 12 months before the release date. *(v1.1, D-5)* | N-16 | Must | T |
 
 ## Implementation and deployment constraints (+)
 

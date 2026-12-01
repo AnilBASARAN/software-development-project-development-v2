@@ -26,6 +26,7 @@ from every requirement to the code and tests that satisfy it.
 | --- | --- |
 | [`docs/00-inception`](docs/00-inception) | Vision, scope, stakeholders |
 | [`docs/01-requirements`](docs/01-requirements) | Elicitation → analysis → specification → validation |
+| [`docs/01-requirements/04-validation/traceability-matrix.md`](docs/01-requirements/04-validation/traceability-matrix.md) | Generated traceability matrix (`python3 scripts/trace.py --write`) |
 | [`docs/02-design`](docs/02-design) | UML diagrams (Mermaid, rendered by GitHub) |
 
 Every document ends with an **Exam Notes** section summarising the theory behind it.
