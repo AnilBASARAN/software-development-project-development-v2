@@ -34,7 +34,7 @@ flowchart TB
 | Use case | Behavioral | Who uses the system for what? | [use cases](../01-requirements/03-specification/use-cases.md) (M1) | #6 |
 | **Class** | Structural | Which concepts/classes exist and how are they related? | [01-class-diagram.md](01-class-diagram.md) | #41 |
 | **Activity** | Behavioral | What is the flow of steps and decisions in a process? | [02-activity-diagrams.md](02-activity-diagrams.md) | #42 |
-| **Sequence** | Behavioral (interaction) | Which objects exchange which messages, in which order? | 03-sequence-diagrams.md | #43 |
+| **Sequence** | Behavioral (interaction) | Which objects exchange which messages, in which order? | [03-sequence-diagrams.md](03-sequence-diagrams.md) | #43 |
 | **State machine** | Behavioral | Which states does one object go through, triggered by which events? | 04-state-machine-diagrams.md | #44 |
 | **Component / Deployment** | Structural | How is the software split into parts, and where does it run? | 05-architecture.md | #45 |
 | ER (not UML) | Data | How is the data stored in tables? | 06-database.md | #46 |

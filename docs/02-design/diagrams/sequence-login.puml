@@ -1,0 +1,77 @@
+@startuml sequence-login
+' Sequence diagram for UC-05 Log in / log out (FR-08, NFR-12, NFR-13)
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+autonumber
+title Sequence diagram - UC-05 Log in / log out
+
+actor "Registered\nUser" as U
+boundary "LoginPage\n(React)" as UI
+control "LoginView\n(API)" as API
+control "Django auth" as AUTH
+entity "Token" as TOK
+database "Database" as DB
+
+== Log in ==
+U -> UI : enter username, password; press "Log in"
+activate UI
+UI -> API : POST /api/auth/login {username, password}
+activate API
+API -> AUTH : authenticate(username, password)
+activate AUTH
+AUTH -> DB : SELECT user WHERE username = ?
+activate DB
+DB --> AUTH : user row (with password hash)
+deactivate DB
+AUTH -> AUTH : check_password(raw, hash)\n(PBKDF2, NFR-12)
+AUTH --> API : user | None
+deactivate AUTH
+
+alt credentials valid
+  API -> TOK : get_or_create(user)
+  activate TOK
+  TOK -> DB : SELECT / INSERT token
+  activate DB
+  DB --> TOK : token
+  deactivate DB
+  TOK --> API : token
+  deactivate TOK
+  API --> UI : 200 OK {token, username}
+  UI -> UI : store token;\nshow username in header
+  UI --> U : logged in
+else invalid username or password
+  API --> UI : 400 "Invalid username or password"
+  note right of UI
+    Same message for both cases:
+    do not reveal whether the
+    username exists.
+  end note
+  UI --> U : show error
+end
+deactivate API
+deactivate UI
+
+== Log out ==
+U -> UI : press "Log out"
+activate UI
+UI -> API : POST /api/auth/logout\nAuthorization: Token <t>
+activate API
+API -> TOK : delete()
+activate TOK
+TOK -> DB : DELETE token
+activate DB
+DB --> TOK : ok
+deactivate DB
+TOK --> API
+destroy TOK
+API --> UI : 204 No Content
+deactivate API
+UI -> UI : forget token
+UI --> U : logged out
+deactivate UI
+note over U, DB
+  After logout, any write request with the old token gets 401 (FR-08, US-08 AC3).
+end note
+@enduml
