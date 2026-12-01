@@ -1,0 +1,49 @@
+@startuml state-craft
+' State machine of Craft with two orthogonal regions (FR-09, FR-18, FR-19, FR-21, FR-24, FR-30, FR-32)
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+title State machine - Craft
+
+[*] --> Existing : create(data) [input valid]\n/ location = fromExact(...); owner = user
+
+state Existing {
+  state "Visibility" as V {
+    [*] --> Published
+    Published : edit(data) [by owner] / updatedAt = now
+    Published --> Hidden : hide() [by moderator,\nfrom a report]
+    Hidden : entry / not shown to visitors\n(lists, map, details = 404)
+    Hidden : edit(data) [by owner] / updatedAt = now
+  }
+  --
+  state "Classification" as C {
+    state cat <<choice>>
+    [*] --> cat
+    cat --> InOther : [category = Other]
+    cat --> Classified : [else]
+    InOther --> Classified : edit(category) [by owner,\ncategory <> Other]
+    InOther --> Classified : suggestionApproved(c)\n[this craft is linked]\n/ category = c (FR-32)
+    Classified --> InOther : edit(category = Other)\n[by owner]
+    Classified --> Classified : changeCategory(c)\n[by moderator] (FR-24)
+  }
+}
+
+Existing --> [*] : delete() [by owner, confirmed]\n/ delete photos, reviews, reports
+
+note right of Existing
+  The two regions are ORTHOGONAL:
+  a craft is always in one Visibility state
+  AND one Classification state at the same
+  time, e.g. (Hidden, InOther).
+end note
+
+note left of Existing
+  Open question Q-1 (found while modelling):
+  Hidden has no outgoing transition
+  except deletion. Should a moderator
+  be able to restore a craft?
+end note
+@enduml

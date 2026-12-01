@@ -1,0 +1,43 @@
+@startuml state-category-suggestion
+' State machine of CategorySuggestion (FR-22, FR-23, FR-32; CR-01, CR-02)
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+title State machine - CategorySuggestion
+
+[*] --> Pending : submit(name, craft)\n/ link to craft;\nowner's craft category = Other
+
+state Pending {
+}
+Pending : entry / createdAt = now
+Pending : approve(name) [category name exists] / reply 409 "map instead"
+
+state Approved
+Approved : entry / decidedAt = now; decidedBy = moderator
+Approved : entry / moveLinkedCraft()
+
+state Rejected
+Rejected : entry / decidedAt = now; decidedBy = moderator
+
+Pending --> Approved : approve(by, name)\n[name not taken]\n/ create Category;\nresultingCategory = new
+Pending --> Approved : mapTo(existing, by)\n/ resultingCategory = existing
+Pending --> Rejected : reject(by)
+
+note right of Approved
+  moveLinkedCraft():
+  if linked craft exists and
+  craft.category = Other
+  then craft.category = resultingCategory
+  (FR-32). Other crafts in "Other"
+  are not touched (CR-02).
+end note
+
+note bottom of Rejected
+  Approved and Rejected are terminal:
+  no outgoing transitions. The record is
+  kept as history (who decided, when).
+end note
+@enduml
