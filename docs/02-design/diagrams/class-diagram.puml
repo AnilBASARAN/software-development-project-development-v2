@@ -1,0 +1,184 @@
+@startuml class-diagram
+' Design class diagram: types, visibility, operations, enumerations and constraints.
+' Maps directly to Django models in M3.
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam note {
+  BackgroundColor #FFFBE6
+  BorderColor #999999
+}
+title Design class diagram - Local Craft Discovery Guide
+
+class User {
+  - id : int
+  - username : String {unique}
+  - email : String
+  - passwordHash : String
+  - isModerator : Boolean = false
+  - dateJoined : DateTime
+  + checkPassword(raw : String) : Boolean
+  + canModerate() : Boolean
+}
+
+class Craft {
+  - id : int
+  - name : String
+  - description : Text
+  - culturalBackground : Text [0..1]
+  - materials : String
+  - productionProcess : Text
+  - location : ApproximateLocation
+  - weightGrams : Decimal [0..1]
+  - volumeLitres : Decimal [0..1]
+  - makerName : String [0..1]
+  - whereToBuy : String [0..1]
+  - contact : String [0..1]
+  - openingHours : String [0..1]
+  - visitorsCanWatch : Boolean = false
+  - status : CraftStatus = PUBLISHED
+  - createdAt : DateTime
+  - updatedAt : DateTime
+  + /averageRating : Decimal [0..1]
+  + /reviewCount : int
+  + isOwnedBy(user : User) : Boolean
+  + isVisibleTo(user : User [0..1]) : Boolean
+  + hide() : void
+  + changeCategory(c : Category, by : User) : void
+  + mainPhoto() : Photo
+}
+
+class ApproximateLocation <<dataType>> {
+  + latitude : Decimal {-90..90, 2 decimals}
+  + longitude : Decimal {-180..180, 2 decimals}
+  + name : String
+  + {static} fromExact(lat : Decimal, lon : Decimal, name : String) : ApproximateLocation
+}
+
+class Photo {
+  - id : int
+  - image : ImageFile {jpeg|png|webp, <= 5 MB}
+  - isMain : Boolean
+  - uploadedAt : DateTime
+}
+
+class Category {
+  - id : int
+  - name : String {unique, case-insensitive}
+  - description : Text [0..1]
+  + {static} other() : Category
+}
+
+class CategorySuggestion {
+  - id : int
+  - name : String
+  - description : Text [0..1]
+  - status : SuggestionStatus = PENDING
+  - createdAt : DateTime
+  - decidedAt : DateTime [0..1]
+  + approve(by : User, name : String [0..1]) : Category
+  + reject(by : User) : void
+}
+
+class Tag {
+  - id : int
+  - name : String {unique, lowercase}
+  + {static} getOrCreate(name : String) : Tag
+}
+
+class Review {
+  - id : int
+  - rating : int {1..5}
+  - comment : String [0..1] {<= 1000 chars}
+  - createdAt : DateTime
+  - updatedAt : DateTime
+}
+
+class Report {
+  - id : int
+  - reason : ReportReason
+  - comment : String [0..1]
+  - status : ReportStatus = OPEN
+  - resolution : ReportResolution [0..1]
+  - createdAt : DateTime
+  + hideCraft(by : User) : void
+  + dismiss(by : User) : void
+}
+
+enum CraftStatus <<enumeration>> {
+  PUBLISHED
+  HIDDEN
+}
+enum SuggestionStatus <<enumeration>> {
+  PENDING
+  APPROVED
+  REJECTED
+}
+enum ReportReason <<enumeration>> {
+  SPAM
+  NOT_HANDMADE
+  WRONG_INFORMATION
+  OFFENSIVE
+  OTHER
+}
+enum ReportStatus <<enumeration>> {
+  OPEN
+  CLOSED
+}
+enum ReportResolution <<enumeration>> {
+  HIDDEN
+  DISMISSED
+}
+
+' --- Associations ---
+User "1" <-- "0..*" Craft : owner
+Category "1" o-- "0..*" Craft : category
+Craft "1" *-- "1..5" Photo : photos
+Craft "0..*" --> "0..10" Tag : tags
+
+User "1" <-- "0..*" CategorySuggestion : suggestedBy
+User "0..1" <-- "0..*" CategorySuggestion : decidedBy
+CategorySuggestion "0..*" --> "0..1" Category : createdCategory
+
+User "1" <-- "0..*" Review : author
+Craft "1" *-- "0..*" Review : reviews
+
+User "1" <-- "0..*" Report : reporter
+User "0..1" <-- "0..*" Report : handledBy
+Craft "1" *-- "0..*" Report : reports
+
+Craft ..> ApproximateLocation
+Craft ..> CraftStatus
+CategorySuggestion ..> SuggestionStatus
+Report ..> ReportReason
+Report ..> ReportStatus
+Report ..> ReportResolution
+
+note bottom of Review
+  {unique (author, craft)}       FR-27
+  {author <> craft.owner}        FR-27
+end note
+
+note right of ApproximateLocation
+  fromExact() rounds to 2 decimals
+  (~1.1 km) BEFORE the value exists:
+  an exact position can never be
+  stored. FR-12, NFR-16 (CF-1)
+end note
+
+note top of User
+  Moderator is a role (flag),
+  not a subclass: the role can
+  change at runtime.
+end note
+
+note bottom of Craft
+  /averageRating = avg(reviews.rating)
+  /reviewCount = reviews->size()
+  hide(): status = HIDDEN       FR-30
+end note
+@enduml

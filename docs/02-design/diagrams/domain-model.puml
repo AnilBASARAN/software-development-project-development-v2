@@ -1,0 +1,83 @@
+@startuml domain-model
+' Conceptual domain model: real-world concepts, attributes and relationships.
+' No types, no operations, no visibility - those belong to the design class diagram.
+hide circle
+hide methods
+hide empty members
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+title Domain model - Local Craft Discovery Guide
+
+class User {
+  username
+  email
+  isModerator
+}
+
+class Craft {
+  name
+  description
+  culturalBackground
+  materials
+  productionProcess
+  location
+  weight
+  volume
+  makerName
+  whereToBuy
+  contact
+  openingHours
+  visitorsCanWatch
+  status
+  lastUpdated
+}
+
+class Photo {
+  image
+  isMain
+}
+
+class Category {
+  name
+  description
+}
+
+class CategorySuggestion {
+  name
+  description
+  status
+}
+
+class Tag {
+  name
+}
+
+class Review {
+  rating
+  comment
+}
+
+class Report {
+  reason
+  comment
+  status
+}
+
+User "1" -- "0..*" Craft : owns >
+Category "1" o-- "0..*" Craft : classifies >
+Craft "1" *-- "1..5" Photo : shows >
+Craft "0..*" -- "0..10" Tag : labelled with >
+
+User "1" -- "0..*" CategorySuggestion : suggests >
+CategorySuggestion "0..*" -- "0..1" Category : results in >
+
+User "1" -- "0..*" Review : writes >
+Craft "1" *-- "0..*" Review : receives >
+
+User "1" -- "0..*" Report : files >
+Craft "1" *-- "0..*" Report : concerns >
+@enduml
