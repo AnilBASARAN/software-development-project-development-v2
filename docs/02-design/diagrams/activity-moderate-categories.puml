@@ -21,29 +21,37 @@ while (Pending suggestion left\nand moderator continues?) is (yes)
   |Moderator|
   :Select a suggestion and review
   name, description, suggester;
-  if (Decision?) then (approve)
-    :Optionally correct
-    the name;
-    |System|
-    if (Category with this name\nalready exists?) then (no)
-      :Create Category;
-      :Mark suggestion APPROVED,
-      set decidedAt;
-      |Moderator|
-      if (Crafts in "Other" belong\nto the new category?) then (yes)
-        :Re-categorise those crafts
-        (UC-14, extension);
-      else (no)
-      endif
-    else (yes)
-      |System|
-      :Show "Category already exists"
-      (suggestion stays PENDING);
-    endif
-  else (reject)
+  if (Decision?) then (reject)
     |System|
     :Mark suggestion REJECTED,
     set decidedAt;
+    note right: linked craft stays in "Other"
+  else (approve or map)
+    |Moderator|
+    if (Same category\nalready exists?) then (no)
+      :Approve, optionally
+      correcting the name;
+      |System|
+      :Create Category;
+    else (yes)
+      |Moderator|
+      :Map to the existing
+      category;
+    endif
+    |System|
+    :Mark suggestion APPROVED,
+    set resultingCategory, decidedAt;
+    if (Linked craft still\nin "Other"?) then (yes)
+      :Move linked craft to
+      resultingCategory (FR-32);
+    else (no)
+    endif
+    |Moderator|
+    if (Other crafts in "Other"\nbelong here?) then (yes)
+      :Re-categorise them
+      (UC-14, extension);
+    else (no)
+    endif
   endif
 endwhile (no)
 |Moderator|

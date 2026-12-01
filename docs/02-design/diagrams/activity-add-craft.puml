@@ -28,13 +28,17 @@ fork again
   :Choose a photo and confirm
   the right to publish it;
 end fork
-:Choose category;
 if (Suitable category exists?) then (yes)
+  :Choose category;
 else (no)
-  :Select "Other";
-  :Enter a suggested
-  category name;
+  :Choose "Suggest a new category"
+  and enter a name;
+  |Web App (React)|
+  :Set category to "Other" and show:
+  "Listed under Other until approved,
+  then moved automatically";
 endif
+|Registered User|
 :Optionally add measurements,
 tags and practical information;
 repeat
@@ -61,7 +65,7 @@ repeat while (Input valid?) is (no: 400 + errors per field)
 owner = current user;
 if (Category suggestion entered?) then (yes)
   :Save CategorySuggestion
-  with status PENDING;
+  (PENDING, linked to the craft);
 else (no)
 endif
 :Return 201 Created;

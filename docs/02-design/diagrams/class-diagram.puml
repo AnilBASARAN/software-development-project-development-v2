@@ -81,7 +81,9 @@ class CategorySuggestion {
   - createdAt : DateTime
   - decidedAt : DateTime [0..1]
   + approve(by : User, name : String [0..1]) : Category
+  + mapTo(existing : Category, by : User) : void
   + reject(by : User) : void
+  - moveLinkedCraft() : void
 }
 
 class Tag {
@@ -142,7 +144,8 @@ Craft "0..*" --> "0..10" Tag : tags
 
 User "1" <-- "0..*" CategorySuggestion : suggestedBy
 User "0..1" <-- "0..*" CategorySuggestion : decidedBy
-CategorySuggestion "0..*" --> "0..1" Category : createdCategory
+CategorySuggestion "0..*" --> "0..1" Category : resultingCategory
+CategorySuggestion "0..*" --> "0..1" Craft : craft
 
 User "1" <-- "0..*" Review : author
 Craft "1" *-- "0..*" Review : reviews
@@ -157,6 +160,14 @@ CategorySuggestion ..> SuggestionStatus
 Report ..> ReportReason
 Report ..> ReportStatus
 Report ..> ReportResolution
+
+note left of CategorySuggestion
+  approve() / mapTo() set resultingCategory,
+  then moveLinkedCraft():
+  if craft.category = Category.other()
+  then craft.category = resultingCategory
+  FR-32 (CR-01)
+end note
 
 note bottom of Review
   {unique (author, craft)}       FR-27

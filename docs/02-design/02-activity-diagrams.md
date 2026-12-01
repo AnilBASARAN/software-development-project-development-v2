@@ -16,7 +16,7 @@ We derive the diagrams directly from the main success scenario and the extension
 | --- | --- |
 | Steps 1–2 (select "Add craft", show form) | Actions in the *Registered User* and *Web App* lanes |
 | Steps 3, 5, 6 (enter data, set location, add photo) | **Fork / join**: the three tasks are independent and can be done **in any order** |
-| Extension 4a (no suitable category → *Other* + suggestion) | **Decision** `Suitable category exists?` and **merge** |
+| Extension 4a (no suitable category → suggestion) | **Decision** `Suitable category exists?` and **merge**. Choosing "Suggest a new category" makes the *Web App* set *Other* automatically and show a notice (v1.2, CR-01). |
 | Steps 8–9 + extensions 9a/9b (submit, validate, correct errors) | **Loop** (`repeat … while`): back to *Submit form* while the input is invalid |
 | Step 10 (round, store, owner) | Actions in the *API* lane; rounding happens **before** saving (FR-12) |
 | Extension \*a (cancel at any time) | Note. In full UML this would be an **interruptible activity region** |
@@ -39,10 +39,13 @@ The lanes make the **responsibility** of each part visible, and they prepare the
 | Use case UC-13 | Activity diagram element |
 | --- | --- |
 | Step 5 (repeat until finished) + extension 2a (no pending suggestions) | **Loop** (`while`) with the guard `Pending suggestion left and moderator continues?`. If none are pending, the loop is skipped. |
-| Step 3 / extension 3a (approve or reject) | **Decision** `Decision?` with guards *approve* / *reject* |
-| Extension 3b (correct name) | Optional action before approving |
-| Extension 4a (name already exists) | Nested decision. The suggestion **stays PENDING**, so the moderator sees it again and can reject it. |
-| Extension 4b (re-categorise crafts, UC-14 «extend») | Optional decision after approval |
+| Step 3 / extension 3a (approve or reject) | **Decision** `Decision?` with guards *reject* / *approve or map* |
+| Extension 3b (correct name) | Part of the *Approve* action |
+| Extension 4a (category already exists) | Nested decision → **Map to the existing category** (v1.2, CR-01) |
+| Step 5 + extension 5a (move linked craft, unless the owner changed it) | Decision `Linked craft still in "Other"?` in the *System* lane: **the system** moves it (FR-32), not the moderator |
+| Extension 5b (re-categorise other crafts, UC-14 «extend») | Optional decision after approval |
+
+> **Design review finding (CR-01):** the first version of this diagram asked the *moderator* whether crafts in *Other* belonged to the new category. Drawing that decision made it obvious that the system already knew the answer, which led to change request [CR-01](../01-requirements/04-validation/change-requests.md). Modelling is also a validation technique.
 
 The status changes (`PENDING → APPROVED / REJECTED`) in the *System* lane are exactly the **transitions** of the state machine for `CategorySuggestion` (#44).
 

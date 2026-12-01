@@ -45,6 +45,7 @@ Found with the [traceability matrix](traceability-matrix.md), starting from FR-2
 | UC-13 | New step 5 (auto move); 3a, 4a, 5a, 5b revised |
 | Domain model, class diagram | New association `CategorySuggestion → Craft [0..1]`; `resultingCategory`; operation `mapTo()` |
 | Activity diagram UC-13 | Automatic move by the system; "map to existing" branch |
+| Activity diagram UC-06 | "Suggest a new category" sets *Other* automatically and shows the notice |
 | Code / tests | Not written yet (M3), so there is **no rework cost**. This is why finding it during design is cheap. |
 
 ### User interface rule (added during the CR review)
