@@ -49,7 +49,7 @@ These flows are the direct input for the activity and sequence diagrams in M2.
 | UC-11 | View my crafts | Registered User | FR-20 | US-18 | R1 | Brief |
 | UC-12 | Suggest category | Registered User | FR-22 | US-19 | R1 | Extension of UC-06 and UC-09 |
 | UC-13 | Moderate category suggestions | Moderator | FR-23, FR-32 | US-20 | R1 | **Fully dressed** |
-| UC-14 | Re-categorise craft | Moderator | FR-24 | US-21 | R1 | Extension of UC-13 |
+| UC-14 | Re-categorise craft | Moderator | FR-24 | US-21 | R1 | Brief |
 | UC-15 | Review craft | Registered User | FR-26, FR-27, FR-31 | US-23 | R2 | **Fully dressed** |
 | UC-16 | Report craft | Registered User | FR-29 | US-25 | R2 | Brief |
 | UC-17 | Handle reports | Moderator | FR-30 | US-26 | R2 | Casual |
@@ -126,7 +126,6 @@ These flows are the direct input for the activity and sequence diagrams in M2.
 - **3b.** *The name needs correcting* (e.g. "basketry " → "Basketry"): the moderator edits the name before approving.
 - **4a.** *A category with the same name already exists* (case-insensitive), or the suggestion means an existing category ("Ceramic" vs "Ceramics"): the moderator chooses **Map to existing** and selects the category. The system marks the suggestion *Approved* without creating a category. Continue at step 5. *(v1.2, CR-01)*
 - **5a.** *The owner has meanwhile moved the craft to another category*: the system does not change it (FR-32).
-- **5b.** *Suggestion approved* (extension point **"suggestion approved"**): **extend UC-14 *Re-categorise craft***. The moderator moves **other** crafts in *Other* (submitted without a suggestion) into the new category.
 - **2a.** *There are no pending suggestions*: the system shows "Nothing to review".
 
 **Special requirements:** NFR-13. A non-moderator gets 403.
@@ -202,6 +201,7 @@ The moderator opens the open reports. For each one, the moderator views the craf
 - **UC-04 Register:** the visitor enters a unique username, an email and a password. The system creates the account and logs the user in.
 - **UC-10 Delete craft:** the owner selects "Delete" and confirms. The system removes the craft.
 - **UC-11 View my crafts:** the user selects "My crafts". The system lists only the crafts the user owns.
+- **UC-14 Re-categorise craft:** the moderator opens a wrongly classified craft (e.g. from a report), selects the correct category and saves. Crafts that their owner placed in *Other* are left to the owner (CR-02).
 - **UC-16 Report craft:** the user selects "Report", chooses a reason and submits. The system stores an open report.
 
 ---

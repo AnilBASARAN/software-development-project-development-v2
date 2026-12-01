@@ -6,6 +6,7 @@ change request → impact analysis → decision → update → traceability chec
 | ID | Title | Issue | Status | Version |
 | --- | --- | --- | --- | --- |
 | CR-01 | Approved category suggestion moves its craft automatically | #50 | Implemented | v1.2 |
+| CR-02 | Crafts placed in *Other* without a suggestion are left to their owners | #52 | Implemented | v1.3 |
 
 ---
 
@@ -68,3 +69,49 @@ This is part of FR-22 (v1.2) and US-19 AC1. It supports NFR-03 (quick contributi
 
 ### Decision
 **Accepted** (low effort: one association and one rule; high value: crafts no longer get "lost" in *Other*).
+
+---
+
+## CR-02 — Crafts placed in *Other* without a suggestion are left to their owners
+
+| | |
+| --- | --- |
+| **Raised** | 2026-12-01, review of CR-01 |
+| **Raised by** | Product owner |
+| **Type** | Wrong assumption in a requirement and a design decision |
+| **Priority** | Must (simplification, no new effort) |
+
+### Problem (example)
+- **Ahmet** adds *Throwing knife*. No category fits, so he simply chooses **Other**. He does **not** suggest a category.
+- **Mehmet** adds *Axe* and suggests **Throwable**. A moderator approves it, and the Axe moves automatically (CR-01).
+- In v1.2, the moderator was still asked after every approval: *"Do other crafts in Other belong to the new category?"* (UC-13 ext. 5b → «extend» UC-14).
+
+### Why this was wrong
+1. **The system does not know the answer.** CR-01 only works because Mehmet *expressed* his intent by suggesting the category. Ahmet expressed nothing except "Other".
+2. **It is not the moderator's decision.** Ahmet chose *Other* himself and may prefer to keep it.
+3. **It does not scale.** Checking every craft in *Other* after every approval costs moderator time that grows with the size of *Other* × the number of approvals.
+
+CR-01's text also claimed that "the system already knew the answer". That was true only for case 1, the linked craft. The decision node mixed two different cases.
+
+### Change
+| Artefact | Change |
+| --- | --- |
+| FR-24 | Moderator re-categorisation only to **correct wrong classifications** (e.g. after a report). It is not a sweep of *Other*. |
+| Won't have | *Notify owners of crafts in Other when a new category is approved* (needs a notification subsystem) |
+| US-21 (#32) | "so that" and AC1 changed; new AC2 (crafts in *Other* are not changed by an approval) |
+| UC-13 | Extension 5b removed |
+| UC-14 | No longer an «extend» of UC-13; a brief, standalone moderator use case |
+| Use case diagram | Extension point *suggestion approved* and the «extend» arrow removed |
+| Activity diagram UC-13 | Moderator decision "Other crafts belong here?" removed; note added |
+| Design doc (activity diagrams) | Review finding rewritten: two cases, "who has the information?" |
+
+### Who decides now?
+
+| Craft | Decides | How |
+| --- | --- | --- |
+| Submitted **with** a suggestion (Mehmet's Axe) | The owner, at submission | System moves it on approval (FR-32) |
+| Put in *Other* **without** a suggestion (Ahmet's knife) | The owner, at any time | Edits the craft and picks the new category (FR-18) |
+| Wrongly classified (e.g. reported) | The moderator | UC-14 / FR-24 |
+
+### Decision
+**Accepted.** It removes work instead of adding it. A future notification feature is recorded as *Won't have (this time)*.

@@ -1,5 +1,5 @@
 @startuml activity-moderate-categories
-' Activity diagram for UC-13 Moderate category suggestions (FR-23) + UC-14 (FR-24)
+' Activity diagram for UC-13 Moderate category suggestions (FR-23, FR-32)
 skinparam shadowing false
 skinparam defaultFontName Helvetica
 skinparam activity {
@@ -44,12 +44,12 @@ while (Pending suggestion left\nand moderator continues?) is (yes)
     if (Linked craft still\nin "Other"?) then (yes)
       :Move linked craft to
       resultingCategory (FR-32);
-    else (no)
-    endif
-    |Moderator|
-    if (Other crafts in "Other"\nbelong here?) then (yes)
-      :Re-categorise them
-      (UC-14, extension);
+      note right
+        Only the craft linked to this
+        suggestion. Other crafts in
+        "Other" are left to their
+        owners (CR-02).
+      end note
     else (no)
     endif
   endif
