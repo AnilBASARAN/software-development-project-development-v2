@@ -4,7 +4,7 @@
 **Student:** Anıl Başaran
 **Milestone:** MVP (Milestone 2)
 **Live system:** https://local-craft-guide.onrender.com (API docs: `/api/docs/`)
-**MVP code repository:** https://github.com/AnilBASARAN/SWE573 (or the repository linked in the MVP report)
+**MVP code repository:** https://github.com/AnilBASARAN/SWE573-SoftwareDevelopmentAssignment
 **Requirements & design rework repository:** https://github.com/AnilBASARAN/software-development-project-development-v2
 
 This review is written **after the MVP presentation**. It reflects on what was delivered, what the feedback was, and what changes as a result.
